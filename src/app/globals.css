@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/*
+  사이트 색상은 여기서 한 번에 바꿀 수 있어요.
+  brand = 대표 색, brand-dark = 진한 대표 색, accent = 강조(배너, 버튼) 색
+*/
+@theme {
+  --color-brand: #1e3a5f;
+  --color-brand-dark: #0f2238;
+  --color-brand-light: #e8eef6;
+  --color-accent: #f2a33a;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    system-ui, -apple-system, sans-serif;
+}
+
+html {
+  word-break: keep-all;
+}
+
+body {
+  background: #ffffff;
+  color: #1f2937;
+}
