@@ -16,9 +16,9 @@ export const site = {
 
   // 숫자 강조 영역
   stats: [
-    { value: "2026.08.31", label: "창립" },
-    { value: "13명", label: "함께하는 부원" },
-    { value: "2주마다", label: "정기 모델링" },
+    { value: "2026.08.31", label: "창립", en: "ESTABLISHED" },
+    { value: "13", unit: "명", label: "부원", en: "MEMBERS" },
+    { value: "2", unit: "주마다", label: "정기 모델링", en: "REGULAR SESSION" },
   ],
 
   // 지원하기 버튼이 연결될 구글폼 주소 (TODO: 실제 구글폼 주소로 바꾸기)

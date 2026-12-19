@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ApplyButton from "@/components/ApplyButton";
+import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/lib/site";
 
 // 메인 페이지 ( / )
@@ -7,52 +8,61 @@ export default function Home() {
   return (
     <>
       {/* 1. 큰 대문 */}
-      <section className="relative overflow-hidden bg-brand-dark text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand opacity-60" />
-        <div className="pointer-events-none absolute -bottom-32 right-40 h-72 w-72 rounded-full bg-white/5" />
-        <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-32">
-          <p className="text-sm font-semibold tracking-widest text-accent">{site.affiliation}</p>
-          <h1 className="mt-4 whitespace-pre-line text-4xl font-extrabold leading-tight md:text-6xl">
-            {site.heroTitle}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-gray-300">{site.heroSubtitle}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ApplyButton />
-            <Link
-              href="/about"
-              className="inline-block rounded-full border border-white/40 px-7 py-3 font-bold hover:bg-white/10"
-            >
-              하이픈 알아보기
-            </Link>
+      <section className="bg-brand-dark text-white">
+        <div className="mx-auto grid max-w-6xl md:grid-cols-[1.1fr_1fr]">
+          <div className="px-5 py-16 md:py-28 md:pr-12">
+            <p className="text-sm tracking-[0.2em] text-gray-400">SINCE 2026</p>
+            <h1 className="mt-5 whitespace-pre-line text-4xl font-bold leading-[1.25] md:text-[52px]">
+              {site.heroTitle}
+            </h1>
+            <p className="mt-6 max-w-md leading-relaxed text-gray-300">{site.heroSubtitle}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ApplyButton inverted />
+              <Link
+                href="/about"
+                className="inline-flex items-center border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10"
+              >
+                동아리 소개
+              </Link>
+            </div>
+          </div>
+          {/* 대표 사진 자리: 사진이 생기면 이 div를 <Image>로 바꾸세요 */}
+          <div className="hidden items-center justify-center border-l border-white/10 bg-white/5 text-sm text-gray-500 md:flex">
+            대표 사진 자리 (활동 사진)
           </div>
         </div>
       </section>
 
       {/* 2. 숫자 강조 */}
-      <section className="border-b border-gray-200 bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-gray-200 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {site.stats.map((stat) => (
-            <div key={stat.label} className="py-8 text-center">
-              <p className="text-3xl font-extrabold text-brand md:text-4xl">{stat.value}</p>
-              <p className="mt-2 text-gray-500">{stat.label}</p>
+      <section className="border-b border-gray-200">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 px-5 sm:grid-cols-3">
+          {site.stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`py-10 sm:px-8 ${i > 0 ? "border-t border-gray-200 sm:border-l sm:border-t-0" : "sm:pl-0"}`}
+            >
+              <p className="text-xs font-semibold tracking-[0.2em] text-accent">{stat.en}</p>
+              <p className="mt-3 text-4xl font-bold text-brand-dark md:text-5xl">
+                {stat.value}
+                {stat.unit && <span className="ml-1 text-xl font-semibold text-gray-700">{stat.unit}</span>}
+              </p>
+              <p className="mt-2 text-gray-600">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 3. 상시 모집 배너 */}
-      <section className="mx-auto max-w-6xl px-5 py-12">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent/15 p-8 ring-1 ring-accent/40 md:flex-row md:items-center">
+      <section className="mx-auto max-w-6xl px-5 pt-14">
+        <div className="flex flex-col justify-between gap-6 border border-brand border-l-[6px] px-7 py-7 md:flex-row md:items-center">
           <div>
-            <span className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-brand-dark">
-              상시 모집 중
-            </span>
-            <p className="mt-3 text-2xl font-extrabold text-brand-dark">지금 바로 하이픈에 합류하세요!</p>
-            <p className="mt-1 text-gray-600">3D 프린팅 경험이 없어도 괜찮아요. 기초부터 함께 시작합니다.</p>
+            <p className="text-sm font-semibold text-accent">상시 모집 중</p>
+            <p className="mt-1 text-2xl font-bold text-gray-900">하이픈 신입 부원을 모집합니다</p>
+            <p className="mt-2 text-gray-600">3D 프린팅 경험이 없어도 괜찮습니다. 기초부터 함께 시작합니다.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             <ApplyButton />
-            <Link href="/join" className="inline-block rounded-full bg-white px-7 py-3 font-bold text-brand ring-1 ring-gray-200 hover:bg-gray-50">
+            <Link href="/join" className="inline-flex items-center border border-gray-300 px-7 py-3.5 font-semibold text-gray-800 hover:border-brand hover:text-brand">
               신입생 안내
             </Link>
           </div>
@@ -60,63 +70,58 @@ export default function Home() {
       </section>
 
       {/* 4. 최근 프로젝트 / 공지 (2단계 전까지는 준비 중) */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-12 md:grid-cols-3">
-        <div className="md:col-span-2">
-          <SectionTitle title="최근 프로젝트" href="/projects" />
-          <div className="grid gap-4 sm:grid-cols-3">
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:grid-cols-[2fr_1fr]">
+        <div>
+          <SectionTitle title="프로젝트" en="PROJECTS" href="/projects" />
+          <div className="grid gap-6 sm:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="overflow-hidden rounded-xl border border-gray-200">
-                <div className="flex aspect-[4/3] items-center justify-center bg-gray-100 text-3xl">🧩</div>
-                <div className="p-4">
-                  <p className="font-bold text-gray-400">작품 준비 중</p>
-                  <p className="mt-1 text-sm text-gray-400">첫 작품을 기다리고 있어요</p>
+              <div key={n}>
+                <div className="flex aspect-[4/3] items-center justify-center bg-gray-100 text-sm text-gray-400">
+                  사진 준비 중
                 </div>
+                <p className="mt-3 font-semibold text-gray-400">작품 준비 중</p>
+                <p className="mt-1 text-sm text-gray-400">-</p>
               </div>
             ))}
           </div>
         </div>
         <div>
-          <SectionTitle title="공지" href="/notice" />
-          <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200">
-            <li className="p-4 text-gray-400">아직 공지가 없어요.</li>
+          <SectionTitle title="공지" en="NOTICE" href="/notice" />
+          <ul className="divide-y divide-gray-200">
+            <li className="py-4 text-gray-500">등록된 공지가 없습니다.</li>
           </ul>
         </div>
       </section>
 
       {/* 5. 바로가기 */}
-      <section className="bg-gray-50">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-12 sm:grid-cols-2">
-          <Link
-            href="/guide/fusion-360"
-            className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <p className="text-3xl">🧊</p>
-            <p className="mt-3 text-xl font-bold text-brand">Fusion 360 설치 가이드</p>
-            <p className="mt-1 text-gray-500">학생 무료 라이선스 신청부터 설치까지 →</p>
-          </Link>
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <p className="text-3xl">📸</p>
-            <p className="mt-3 text-xl font-bold text-brand">인스타그램</p>
-            <p className="mt-1 text-gray-500">하이픈의 활동 소식 보러 가기 →</p>
-          </a>
+      <section className="border-t border-gray-200 bg-brand-light">
+        <div className="mx-auto grid max-w-6xl sm:grid-cols-2">
+          <QuickLink href="/guide/fusion-360" en="GUIDE" title="Fusion 360 설치 가이드" text="학생 무료 라이선스 신청부터 설치까지" />
+          <QuickLink href={site.instagramUrl} en="INSTAGRAM" title="하이픈 인스타그램" text="활동 소식과 작품 사진" external />
         </div>
       </section>
     </>
   );
 }
 
-function SectionTitle({ title, href }: { title: string; href: string }) {
-  return (
-    <div className="mb-4 flex items-end justify-between border-b-2 border-brand pb-2">
-      <h2 className="text-xl font-extrabold text-brand">{title}</h2>
-      <Link href={href} className="text-sm text-gray-500 hover:text-brand">
-        더보기 +
-      </Link>
-    </div>
+function QuickLink({
+  href, en, title, text, external = false,
+}: { href: string; en: string; title: string; text: string; external?: boolean }) {
+  const className =
+    "group flex items-center justify-between border-t border-gray-300 first:border-t-0 sm:border-t-0 px-5 py-10 first:sm:border-r sm:px-8 sm:first:pl-5 hover:bg-white";
+  const body = (
+    <>
+      <div>
+        <p className="text-xs font-semibold tracking-[0.2em] text-accent">{en}</p>
+        <p className="mt-2 text-xl font-bold text-gray-900">{title}</p>
+        <p className="mt-1 text-gray-600">{text}</p>
+      </div>
+      <span className="text-2xl text-gray-400 transition group-hover:translate-x-1 group-hover:text-brand">→</span>
+    </>
+  );
+  return external ? (
+    <a href={href} target="_blank" rel="noreferrer" className={className}>{body}</a>
+  ) : (
+    <Link href={href} className={className}>{body}</Link>
   );
 }

@@ -2,9 +2,9 @@
 export default function ImagePlaceholder({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div
-      className={`flex aspect-video items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-4 text-center text-sm text-gray-400 ${className}`}
+      className={`flex aspect-video items-center justify-center border border-gray-300 bg-gray-100 p-4 text-center text-sm text-gray-400 ${className}`}
     >
-      📷 {label}
+      {label}
     </div>
   );
 }

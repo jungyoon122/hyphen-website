@@ -2,13 +2,14 @@
 
 /*
   사이트 색상은 여기서 한 번에 바꿀 수 있어요.
-  brand = 대표 색, brand-dark = 진한 대표 색, accent = 강조(배너, 버튼) 색
+  brand = 대표 색(남색), brand-dark = 진한 대표 색, brand-light = 아주 옅은 배경색,
+  accent = 작은 강조(라벨, 밑줄)에 쓰는 색
 */
 @theme {
-  --color-brand: #1e3a5f;
-  --color-brand-dark: #0f2238;
-  --color-brand-light: #e8eef6;
-  --color-accent: #f2a33a;
+  --color-brand: #0e3a6b;
+  --color-brand-dark: #0a2440;
+  --color-brand-light: #f3f5f8;
+  --color-accent: #3a7bc8;
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     system-ui, -apple-system, sans-serif;
 }
@@ -19,5 +20,6 @@ html {
 
 body {
   background: #ffffff;
-  color: #1f2937;
+  color: #222222;
+  letter-spacing: -0.01em;
 }

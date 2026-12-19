@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import ApplyButton from "@/components/ApplyButton";
 import PageHeader from "@/components/PageHeader";
+import SectionTitle from "@/components/SectionTitle";
 
 export const metadata: Metadata = { title: "신입생 안내" };
 
 // 신입생 페이지 ( /join ) — 글은 임시 문구예요. 실제 내용으로 바꿔 주세요.
 const learnings = [
-  { icon: "🧊", title: "3D 모델링", text: "Fusion 360으로 간단한 도형부터 실제 쓸 수 있는 물건까지 그려 봐요." },
-  { icon: "🖨️", title: "3D 프린팅 기초", text: "모델을 출력용 파일로 바꾸고, 프린터로 직접 뽑아 보는 과정을 배워요." },
-  { icon: "💡", title: "아이디어를 현실로", text: "필요한 물건을 직접 설계하고 만들어 보는 경험을 쌓아요." },
+  { title: "3D 모델링", text: "Fusion 360으로 간단한 도형부터 실제 쓸 수 있는 물건까지 그려 봐요." },
+  { title: "3D 프린팅 기초", text: "모델을 출력용 파일로 바꾸고, 프린터로 직접 뽑아 보는 과정을 배워요." },
+  { title: "아이디어를 현실로", text: "필요한 물건을 직접 설계하고 만들어 보는 경험을 쌓아요." },
 ];
 
 const timeline = [
@@ -35,58 +36,61 @@ const faqs = [
 export default function JoinPage() {
   return (
     <>
-      <PageHeader title="신입생 안내" description="하이픈은 언제나 새 부원을 기다려요. 상시 모집 중!" />
+      <PageHeader title="신입생 안내" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-5 py-14">
+      <div className="mx-auto max-w-6xl space-y-20 px-5 py-16">
         <section>
-          <h2 className="text-2xl font-extrabold text-brand">하이픈에서 배우는 것</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {learnings.map((item) => (
-              <div key={item.title} className="rounded-2xl bg-brand-light p-6">
-                <p className="text-3xl">{item.icon}</p>
-                <p className="mt-3 font-bold text-brand-dark">{item.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-extrabold text-brand">한 학기 활동 흐름 (예시)</h2>
-          <ol className="mt-6 space-y-3">
-            {timeline.map((step, i) => (
-              <li key={step.when} className="flex items-start gap-4 rounded-xl border border-gray-200 p-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white">
-                  {i + 1}
-                </span>
-                <div>
-                  <p className="font-bold text-brand">{step.when}</p>
-                  <p className="text-gray-700">{step.what}</p>
-                </div>
+          <SectionTitle title="하이픈에서 배우는 것" en="WHAT YOU LEARN" />
+          <ol className="grid gap-px bg-gray-200 sm:grid-cols-3">
+            {learnings.map((item, i) => (
+              <li key={item.title} className="bg-white p-6 sm:p-8">
+                <p className="text-3xl font-bold text-gray-300">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-4 text-lg font-bold text-gray-900">{item.title}</p>
+                <p className="mt-2 leading-relaxed text-gray-600">{item.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
         <section>
-          <h2 className="text-2xl font-extrabold text-brand">자주 묻는 질문</h2>
-          <div className="mt-6 space-y-3">
+          <SectionTitle title="한 학기 활동 흐름 (예시)" en="SEMESTER" />
+          <table className="w-full border-t-2 border-gray-900 text-left">
+            <tbody>
+              {timeline.map((step) => (
+                <tr key={step.when} className="border-b border-gray-200">
+                  <th className="w-28 bg-brand-light px-4 py-4 font-semibold text-brand-dark sm:w-40">{step.when}</th>
+                  <td className="px-4 py-4 text-gray-800">{step.what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <SectionTitle title="자주 묻는 질문" en="FAQ" />
+          <div className="border-t-2 border-gray-900">
             {faqs.map((faq) => (
-              <details key={faq.q} className="group rounded-xl border border-gray-200 p-4 open:bg-gray-50">
-                <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-gray-800 [&::-webkit-details-marker]:hidden">
-                  <span>Q. {faq.q}</span>
-                  <span className="ml-4 text-brand transition group-open:rotate-45">＋</span>
+              <details key={faq.q} className="group border-b border-gray-200">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-gray-900 hover:text-brand [&::-webkit-details-marker]:hidden">
+                  <span className="text-lg font-bold text-brand">Q</span>
+                  <span className="flex-1">{faq.q}</span>
+                  <span className="text-gray-400 transition group-open:rotate-180">⌄</span>
                 </summary>
-                <p className="mt-3 leading-relaxed text-gray-600">A. {faq.a}</p>
+                <div className="flex gap-4 bg-brand-light px-2 py-5 text-gray-700">
+                  <span className="text-lg font-bold text-gray-400">A</span>
+                  <p className="flex-1 leading-relaxed">{faq.a}</p>
+                </div>
               </details>
             ))}
           </div>
         </section>
 
-        <section className="rounded-2xl bg-brand p-8 text-center text-white">
-          <p className="text-2xl font-extrabold">함께 만들어 볼까요?</p>
-          <p className="mt-2 text-brand-light/90">아래 버튼을 누르면 지원서(구글폼)가 열려요.</p>
-          <ApplyButton className="mt-6" />
+        <section className="flex flex-col items-start justify-between gap-6 bg-brand-dark px-8 py-10 text-white md:flex-row md:items-center">
+          <div>
+            <p className="text-2xl font-bold">지원하기</p>
+            <p className="mt-2 text-gray-300">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>
+          </div>
+          <ApplyButton inverted />
         </section>
       </div>
     </>
