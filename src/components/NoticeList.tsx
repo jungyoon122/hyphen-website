@@ -5,12 +5,12 @@ import { sampleNotices } from "@/lib/site";
 export default function NoticeList({ limit }: { limit?: number }) {
   const notices = limit ? sampleNotices.slice(0, limit) : sampleNotices;
   return (
-    <ul>
+    <ul className="border-t border-ink">
       {notices.map((n) => (
-        <li key={n.title} className="flex items-baseline gap-4 border-b border-gray-200 py-3.5">
-          <span className="w-10 shrink-0 text-sm font-semibold text-accent">{n.category}</span>
-          <span className="min-w-0 flex-1 truncate text-gray-900">{n.title}</span>
-          <span className="shrink-0 text-sm tabular-nums text-gray-500">{n.date}</span>
+        <li key={n.title} className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 border-b border-ink/15 py-4 sm:grid-cols-[88px_1fr_auto]">
+          <span className="label font-semibold text-ink/50">[{n.category}]</span>
+          <span className="min-w-0 truncate font-medium">{n.title}</span>
+          <span className="label col-start-2 text-ink/50 sm:col-start-auto">{n.date.replaceAll("-", ".")}</span>
         </li>
       ))}
     </ul>
