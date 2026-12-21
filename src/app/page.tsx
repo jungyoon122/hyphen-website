@@ -19,16 +19,9 @@ export default function Home() {
               <span>Hanyang Univ. · Nuclear Engineering</span>
             </div>
             <div className="mt-10 md:mt-14">
-              {/* 인스타 게시물처럼 제목 위에 짧은 주황 막대 */}
-              <span className="mb-6 block h-1.5 w-16 bg-hot" aria-hidden />
               <h1 className="text-[40px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-6xl md:text-[68px]">
                 {titleLines.map((line, i) => (
-                  <span key={i} className="block">
-                    {/* *별표* 사이 글자는 주황색 */}
-                    {line.split("*").map((part, j) =>
-                      j % 2 === 1 ? <span key={j} className="text-hot">{part}</span> : part,
-                    )}
-                  </span>
+                  <span key={i} className="block">{line}</span>
                 ))}
               </h1>
               <p className="mt-7 max-w-md text-[17px] leading-relaxed text-white/75">{site.heroSubtitle}</p>

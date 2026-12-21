@@ -21,8 +21,6 @@
   --color-brand-dark: #0a2440;
   --color-brand-light: #f3f5f8;
   --color-accent: #3a7bc8;
-  /* 인스타 게시물과 맞춘 주황. 대문의 "직접" 강조와 짧은 막대에만 써요 */
-  --color-hot: #ff6a1f;
 
   /* 글꼴은 layout.tsx에서 불러와요 (본고딕 = Noto Sans KR) */
   --font-sans: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -66,18 +64,53 @@ body {
   );
 }
 
-/* ───────── 대문 로고 나타나기 (src/components/LogoFigure.tsx) ───────── */
+/* ───────── 대문 로고 번쩍임 (src/components/LogoFigure.tsx) ─────────
+   한 번 도는 데 9초: 글자가 번쩍 나타났다(약 1.5초) 사라지고, 빛이 지나간 뒤 쉬었다가 반복.
+   속도를 바꾸려면 아래 9s 를 바꾸면 돼요. */
+.logo-figure {
+  container-type: inline-size;
+}
 .logo-figure img {
   animation: fig-in 0.8s ease-out both;
+}
+.logo-flash {
+  font-size: 13cqw;
+  line-height: 1;
+  opacity: 0;
+  animation: logo-flash 9s ease-out infinite;
+}
+.logo-shine {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  background: linear-gradient(100deg, transparent 38%, rgb(160 200 255 / 0.95) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: logo-shine 9s ease-in-out 1.2s infinite;
 }
 @keyframes fig-in {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
+}
+/* 0~2%: 번쩍(밝게 빛나며 등장) → ~17%까지 글자 유지 → 20%에 원래 로고로 */
+@keyframes logo-flash {
+  0% { opacity: 0; text-shadow: none; }
+  1.5% { opacity: 1; text-shadow: 0 0 0.4em #9cc8ff, 0 0 1em #9cc8ff; }
+  5% { opacity: 1; text-shadow: none; }
+  17% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+@keyframes logo-shine {
+  0%, 21% { background-position: 130% 0; }
+  30%, 100% { background-position: -30% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-figure *,
   .logo-figure img {
     animation: none !important;
+  }
+  .logo-flash,
+  .logo-shine {
+    display: none;
   }
 }
