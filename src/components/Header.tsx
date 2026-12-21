@@ -36,7 +36,7 @@ export default function Header() {
 
       <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between pl-6 md:h-[72px]">
         <div className="flex items-center">
-          <Logo />
+          <Logo wordmark />
         </div>
 
         {/* 컴퓨터 화면용 메뉴 */}
