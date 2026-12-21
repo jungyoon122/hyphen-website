@@ -43,7 +43,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-6 pt-14 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:pt-20">
+          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-14 pt-16 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:py-20">
             <span className="label absolute left-5 top-4 text-white/50">Fig. 01 — Logo</span>
             <span className="label absolute right-5 top-4 text-white/50">H·Y·P·H·E·N</span>
             <LogoFigure />

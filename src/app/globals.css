@@ -53,29 +53,13 @@ body {
   );
 }
 
-/* ───────── 로고 읽기 안내 (src/components/LogoFigure.tsx) ─────────
-   로고 글자에서 아래로 선이 내려오고, 그 끝에 H·Y·P·H·E·N이 하나씩 나타나요. */
+/* ───────── 대문 로고 나타나기 (src/components/LogoFigure.tsx) ───────── */
 .logo-figure img {
   animation: fig-in 0.8s ease-out both;
-}
-.logo-guide-line {
-  transform-origin: top;
-  animation: guide-line 0.5s ease-out both;
-}
-.logo-guide-letter {
-  animation: guide-letter 0.4s ease-out both;
 }
 @keyframes fig-in {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
-}
-@keyframes guide-line {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-@keyframes guide-letter {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
