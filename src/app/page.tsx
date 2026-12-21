@@ -8,36 +8,18 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      {/* 1. 큰 대문 */}
-      <section className="bg-brand-dark text-white">
-        <div className="mx-auto grid max-w-6xl md:grid-cols-[1.1fr_1fr]">
-          <div className="px-5 py-16 md:py-28 md:pr-12">
-            <p className="text-sm tracking-[0.2em] text-gray-400">SINCE 2026</p>
-            <h1 className="mt-5 whitespace-pre-line text-4xl font-bold leading-[1.25] md:text-[52px]">
-              {site.heroTitle}
-            </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-gray-300">{site.heroSubtitle}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <ApplyButton inverted />
-              <Link
-                href="/about"
-                className="inline-flex items-center border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10"
-              >
-                동아리 소개
-              </Link>
-            </div>
-          </div>
-          {/* 하이픈 로고 (검은색↔흰색을 바꾼 흰색 로고) */}
-          <div className="order-first flex items-center justify-center px-5 pt-14 md:order-none md:border-l md:border-white/10 md:px-12 md:py-14">
-            <Image
-              src="/images/hyphen-logo-circle-white.png"
-              alt="하이픈 로고"
-              width={1582}
-              height={1602}
-              priority
-              className="h-auto w-full max-w-[220px] md:max-w-[380px]"
-            />
-          </div>
+      {/* 1. 큰 대문: 검은 배경 + 흰색 원형 로고만 */}
+      <section className="bg-black">
+        <h1 className="sr-only">{site.name}</h1>
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-5 py-20 md:py-28">
+          <Image
+            src="/images/hyphen-logo-circle-white.png"
+            alt="하이픈 로고"
+            width={1582}
+            height={1602}
+            priority
+            className="h-auto w-full max-w-[260px] md:max-w-[420px]"
+          />
         </div>
       </section>
 
