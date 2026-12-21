@@ -3,7 +3,7 @@ import ApplyButton from "@/components/ApplyButton";
 import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
 
-export const metadata: Metadata = { title: "신입생 안내" };
+export const metadata: Metadata = { title: "지원하기" };
 
 // 신입생 페이지 ( /join ) — 글은 임시 문구예요. 실제 내용으로 바꿔 주세요.
 const learnings = [
@@ -36,7 +36,7 @@ const faqs = [
 export default function JoinPage() {
   return (
     <>
-      <PageHeader title="신입생 안내" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
+      <PageHeader title="지원하기" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
 
       <div className="mx-auto max-w-6xl space-y-20 px-5 py-16">
         <section>

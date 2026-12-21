@@ -72,7 +72,7 @@ export default function Fusion360GuidePage() {
       <PageHeader
         title="Fusion 360 설치 가이드"
         description="학생은 Fusion을 무료로 사용할 수 있습니다. 아래 순서대로 따라 해 보세요."
-        parent={{ href: "/guide", label: "가이드" }}
+        parent={{ href: "/guide", label: "자료실" }}
       />
 
       <div className="mx-auto max-w-4xl space-y-20 px-5 py-16">

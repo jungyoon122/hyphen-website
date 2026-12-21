@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroLogo from "@/components/HeroLogo";
 import ApplyButton from "@/components/ApplyButton";
+import NoticeList from "@/components/NoticeList";
 import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/lib/site";
 
@@ -52,8 +53,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. 상시 모집 배너 */}
-      <section className="mx-auto max-w-6xl px-5 pt-14">
+      {/* 3. 공지사항(왼쪽) + 바로가기(오른쪽) */}
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-16 md:grid-cols-[1.35fr_1fr]">
+        <div className="min-w-0">
+          <SectionTitle title="공지사항" en="NOTICE" href="/notice" />
+          <NoticeList limit={6} />
+        </div>
+        <div>
+          <SectionTitle title="바로가기" en="QUICK LINKS" />
+          <div className="grid grid-cols-2 border-l border-t border-gray-300">
+            {quickLinks.map((q) => (
+              <QuickLink key={q.title} {...q} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. 상시 모집 배너 */}
+      <section className="mx-auto max-w-6xl px-5 pt-16">
         <div className="flex flex-col justify-between gap-6 border border-brand border-l-[6px] px-7 py-7 md:flex-row md:items-center">
           <div>
             <p className="text-sm font-semibold text-accent">상시 모집 중</p>
@@ -69,54 +86,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. 최근 프로젝트 / 공지 (2단계 전까지는 준비 중) */}
-      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:grid-cols-[2fr_1fr]">
-        <div>
-          <SectionTitle title="프로젝트" en="PROJECTS" href="/projects" />
-          <div className="grid gap-6 sm:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <div key={n}>
-                <div className="flex aspect-[4/3] items-center justify-center bg-gray-100 text-sm text-gray-400">
-                  사진 준비 중
-                </div>
-                <p className="mt-3 font-semibold text-gray-400">작품 준비 중</p>
-                <p className="mt-1 text-sm text-gray-400">-</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <SectionTitle title="공지" en="NOTICE" href="/notice" />
-          <ul className="divide-y divide-gray-200">
-            <li className="py-4 text-gray-500">등록된 공지가 없습니다.</li>
-          </ul>
-        </div>
-      </section>
 
-      {/* 5. 바로가기 */}
-      <section className="border-t border-gray-200 bg-brand-light">
-        <div className="mx-auto grid max-w-6xl sm:grid-cols-2">
-          <QuickLink href="/guide/fusion-360" en="GUIDE" title="Fusion 360 설치 가이드" text="학생 무료 라이선스 신청부터 설치까지" />
-          <QuickLink href={site.instagramUrl} en="INSTAGRAM" title="하이픈 인스타그램" text="활동 소식과 작품 사진" external />
+      {/* 5. 최근 활동 (2단계 전까지는 준비 중) */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <SectionTitle title="최근 활동" en="ACTIVITY" href="/projects" />
+        <div className="grid gap-6 sm:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div key={n}>
+              <div className="flex aspect-[4/3] items-center justify-center bg-gray-100 text-sm text-gray-400">
+                사진 준비 중
+              </div>
+              <p className="mt-3 font-semibold text-gray-400">작품 준비 중</p>
+              <p className="mt-1 text-sm text-gray-400">-</p>
+            </div>
+          ))}
         </div>
       </section>
     </>
   );
 }
 
-function QuickLink({
-  href, en, title, text, external = false,
-}: { href: string; en: string; title: string; text: string; external?: boolean }) {
+// 바로가기 목록. shape = 왼쪽 위 작은 도형 (로고에 쓰인 네모·동그라미·세모)
+const quickLinks: QuickLinkProps[] = [
+  { href: "/join", title: "지원하기", text: "상시 모집 중", shape: "square" },
+  { href: "/guide/fusion-360", title: "Fusion 360 가이드", text: "설치부터 차근차근", shape: "triangle" },
+  { href: "/about", title: "동아리 소개", text: "하이픈은 어떤 곳?", shape: "circle" },
+  { href: "/projects", title: "활동 갤러리", text: "부원들이 만든 작품", shape: "square" },
+  { href: site.instagramUrl, title: "인스타그램", text: "활동 소식과 사진", shape: "circle", external: true },
+  { href: "/about#contact", title: "동아리방 위치", text: "활동 장소 · 연락처", shape: "triangle" },
+];
+
+type QuickLinkProps = {
+  href: string;
+  title: string;
+  text: string;
+  shape: "square" | "circle" | "triangle";
+  external?: boolean;
+};
+
+function QuickLink({ href, title, text, shape, external = false }: QuickLinkProps) {
+  const shapeClass = {
+    square: "",
+    circle: "rounded-full",
+    triangle: "[clip-path:polygon(0_0,100%_50%,0_100%)]",
+  }[shape];
   const className =
-    "group flex items-center justify-between border-t border-gray-300 first:border-t-0 sm:border-t-0 px-5 py-10 first:sm:border-r sm:px-8 sm:first:pl-5 hover:bg-white";
+    "group relative flex min-h-[124px] flex-col justify-between border-b border-r border-gray-300 p-5 transition hover:bg-brand hover:text-white";
   const body = (
     <>
-      <div>
-        <p className="text-xs font-semibold tracking-[0.2em] text-accent">{en}</p>
-        <p className="mt-2 text-xl font-bold text-gray-900">{title}</p>
-        <p className="mt-1 text-gray-600">{text}</p>
-      </div>
-      <span className="text-2xl text-gray-400 transition group-hover:translate-x-1 group-hover:text-brand">→</span>
+      <span className={`h-3.5 w-3.5 bg-brand group-hover:bg-white ${shapeClass}`} aria-hidden />
+      <span>
+        <span className="block text-[17px] font-bold">{title}</span>
+        <span className="mt-1 block text-sm text-gray-500 group-hover:text-white/70">{text}</span>
+      </span>
+      <span className="absolute right-4 top-4 text-gray-400 group-hover:text-white" aria-hidden>
+        {external ? "↗" : "→"}
+      </span>
     </>
   );
   return external ? (

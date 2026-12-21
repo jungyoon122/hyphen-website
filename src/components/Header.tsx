@@ -23,13 +23,23 @@ export default function Header() {
           {/* 컴퓨터 화면용 메뉴 */}
           <nav className="hidden h-full md:flex">
             {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex h-full items-center border-b-2 border-transparent px-6 text-[17px] font-semibold text-gray-800 hover:border-brand hover:text-brand"
-              >
-                {item.label}
-              </Link>
+              item.highlight ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="ml-4 flex items-center self-center bg-brand px-6 py-3 text-[16px] font-semibold text-white hover:bg-brand-dark"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex h-full items-center border-b-2 border-transparent px-6 text-[17px] font-semibold text-gray-800 hover:border-brand hover:text-brand"
+                >
+                  {item.label}
+                </Link>
+              )
             ))}
           </nav>
 
@@ -49,7 +59,9 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block border-t border-gray-200 px-5 py-4 font-semibold text-gray-800"
+                  className={`block border-t border-gray-200 px-5 py-4 font-semibold ${
+                    item.highlight ? "bg-brand text-white" : "text-gray-800"
+                  }`}
                 >
                   {item.label}
                 </Link>

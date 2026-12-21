@@ -56,7 +56,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section>
+        <section id="contact" className="scroll-mt-28">
           <SectionTitle title="활동 장소 · 연락처" en="CONTACT" />
           <table className="w-full border-t-2 border-gray-900 text-left">
             <tbody>

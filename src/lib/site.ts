@@ -34,10 +34,22 @@ export const site = {
 };
 
 // 상단 메뉴. 순서를 바꾸거나 이름을 고치려면 여기만 수정하세요.
+// highlight: true 인 메뉴는 색을 달리해서 눈에 띄게 보여 줘요.
 export const navItems = [
   { href: "/about", label: "소개" },
-  { href: "/join", label: "신입생" },
-  { href: "/guide", label: "가이드" },
-  { href: "/projects", label: "프로젝트" },
-  { href: "/notice", label: "공지" },
+  { href: "/projects", label: "활동" },
+  { href: "/guide", label: "자료실" },
+  { href: "/notice", label: "게시판" },
+  { href: "/join", label: "지원하기", highlight: true },
+];
+
+// 게시판 글 (TODO: 지금은 화면을 보여 주기 위한 "예시 글"이에요.
+//  2단계에서 운영자가 직접 쓰는 글로 바뀌면 이 목록은 지우면 돼요.)
+export const sampleNotices = [
+  { category: "모임", title: "[예시] 정기 모델링: 간단한 연필꽂이 만들기", date: "2026-12-18" },
+  { category: "안내", title: "[예시] Fusion 360 학생 라이선스 미리 신청해 주세요", date: "2026-12-12" },
+  { category: "모임", title: "[예시] 정기 모델링: 이름표 키링 만들기", date: "2026-12-04" },
+  { category: "소식", title: "[예시] 첫 3D 프린팅 출력 결과 공유", date: "2026-11-20" },
+  { category: "안내", title: "[예시] 동아리방 이용 안내", date: "2026-09-14" },
+  { category: "소식", title: "[예시] 하이픈이 문을 열었습니다", date: "2026-08-31" },
 ];

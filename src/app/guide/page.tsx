@@ -3,13 +3,13 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { guides } from "@/lib/guides";
 
-export const metadata: Metadata = { title: "가이드" };
+export const metadata: Metadata = { title: "자료실" };
 
 // 가이드 목록 페이지 ( /guide ). 가이드 추가 방법은 src/lib/guides.ts 참고.
 export default function GuidePage() {
   return (
     <>
-      <PageHeader title="가이드" description="하이픈 활동에 필요한 프로그램과 장비 사용법을 모았습니다." />
+      <PageHeader title="자료실" description="하이픈 활동에 필요한 프로그램과 장비 사용법을 모았습니다." />
       <div className="mx-auto max-w-6xl px-5 py-16">
         <ul className="border-t-2 border-gray-900">
           {guides.map((guide, i) => {
