@@ -13,7 +13,7 @@ const letters = site.nameEn.split("");
 
 export default function HeroLogo() {
   return (
-    <div className="hero-logo w-full max-w-[280px] md:max-w-[400px]">
+    <div className="hero-logo w-full max-w-[240px] md:max-w-[360px]">
       {/* 원형 로고: 원 부분과 글자 부분을 따로 움직이려고 같은 그림을 겹쳐 씁니다 */}
       <div className="relative aspect-[1582/1602]" role="img" aria-label="하이픈 로고">
         {/* eslint-disable-next-line @next/next/no-img-element */}
