@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import HeroLogo from "@/components/HeroLogo";
 import ApplyButton from "@/components/ApplyButton";
 import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/lib/site";
@@ -8,18 +8,11 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      {/* 1. 큰 대문: 검은 배경 + 흰색 원형 로고만 */}
-      <section className="bg-black">
+      {/* 1. 큰 대문: 남색 배경 + 원형 로고 애니메이션 */}
+      <section className="bg-brand-dark">
         <h1 className="sr-only">{site.name}</h1>
-        <div className="mx-auto flex max-w-6xl items-center justify-center px-5 py-20 md:py-28">
-          <Image
-            src="/images/hyphen-logo-circle-white.png"
-            alt="하이픈 로고"
-            width={1582}
-            height={1602}
-            priority
-            className="h-auto w-full max-w-[260px] md:max-w-[420px]"
-          />
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-5 py-16 md:py-24">
+          <HeroLogo />
         </div>
       </section>
 

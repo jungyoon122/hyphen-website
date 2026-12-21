@@ -7,7 +7,7 @@
 export const site = {
   name: "하이픈",
   nameEn: "HYPHEN",
-  affiliation: "한양대학교 원자력공학과 1학년 3D 프린팅 동아리",
+  affiliation: "한양대학교 원자력공학과 3D 프린팅 동아리",
 
   // 대문 문구 (임시 문구 — 최종안 정해지면 바꾸기)
   heroTitle: "아이디어를 손에 잡히는 형태로,\n하이픈",
