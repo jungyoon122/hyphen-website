@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ApplyButton from "@/components/ApplyButton";
 import SectionTitle from "@/components/SectionTitle";
@@ -26,9 +27,16 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          {/* 대표 사진 자리: 사진이 생기면 이 div를 <Image>로 바꾸세요 */}
-          <div className="hidden items-center justify-center border-l border-white/10 bg-white/5 text-sm text-gray-500 md:flex">
-            대표 사진 자리 (활동 사진)
+          {/* 하이픈 로고 (검은색↔흰색을 바꾼 흰색 로고) */}
+          <div className="order-first flex items-center justify-center px-5 pt-14 md:order-none md:border-l md:border-white/10 md:px-12 md:pt-0">
+            <Image
+              src="/images/hyphen-logo-white.png"
+              alt="하이픈 로고"
+              width={1477}
+              height={283}
+              priority
+              className="h-auto w-full max-w-[260px] md:max-w-[420px]"
+            />
           </div>
         </div>
       </section>
