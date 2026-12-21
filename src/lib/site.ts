@@ -24,6 +24,9 @@ export const site = {
   // 지원하기 버튼이 연결될 구글폼 주소 (TODO: 실제 구글폼 주소로 바꾸기)
   applyUrl: "https://forms.gle/REPLACE_ME",
 
+  // 한양대학교 원자력공학과 홈페이지
+  deptUrl: "https://nuclear.hanyang.ac.kr/ko",
+
   // 인스타그램 주소 (TODO: 실제 계정으로 바꾸기)
   instagramUrl: "https://www.instagram.com/",
   instagramHandle: "@hyphen_hanyang (임시)",

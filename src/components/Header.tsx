@@ -10,9 +10,14 @@ export default function Header() {
       <div className="hidden bg-brand-dark text-xs text-gray-300 md:block">
         <div className="mx-auto flex h-8 max-w-6xl items-center justify-between px-5">
           <span>{site.affiliation}</span>
-          <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white">
-            Instagram
-          </a>
+          <div className="flex gap-5">
+            <a href={site.deptUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+              한양대학교 원자력공학과 ↗
+            </a>
+            <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+              Instagram ↗
+            </a>
+          </div>
         </div>
       </div>
 

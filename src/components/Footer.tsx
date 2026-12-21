@@ -13,6 +13,9 @@ export default function Footer() {
               {item.label}
             </Link>
           ))}
+          <a href={site.deptUrl} target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white sm:ml-auto">
+            한양대학교 원자력공학과 홈페이지 ↗
+          </a>
         </nav>
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:flex-row md:justify-between">
