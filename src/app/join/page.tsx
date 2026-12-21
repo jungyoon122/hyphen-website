@@ -1,87 +1,83 @@
 import type { Metadata } from "next";
+import ApplyButton from "@/components/ApplyButton";
 import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "지원하기" };
 
-// 지원하기 페이지 ( /join ) — 인스타그램 모집 게시물 내용을 옮겼어요.
-const welcome = ["CAD를 처음 접하는 분도, 이미 익숙한 분도", "관심 있는 선배 · 학우 누구나", "상시 모집"];
+// 신입생 페이지 ( /join ) — 글은 임시 문구예요. 실제 내용으로 바꿔 주세요.
+const learnings = [
+  { title: "3D 모델링", text: "Fusion 360으로 간단한 도형부터 실제 쓸 수 있는 물건까지 그려 봐요." },
+  { title: "3D 프린팅 기초", text: "모델을 출력용 파일로 바꾸고, 프린터로 직접 뽑아 보는 과정을 배워요." },
+  { title: "아이디어를 현실로", text: "필요한 물건을 직접 설계하고 만들어 보는 경험을 쌓아요." },
+];
 
-const flow = [
-  { when: "매주", what: "모의주문 주제 공개 → 각자 Fusion 360으로 설계 · 제작" },
-  { when: "2주마다", what: "목요일 정기모임에서 결과물 리뷰 · 부원투표" },
-  { when: "틈틈이", what: "프로젝트(로봇 · 굿즈 · 프로그램 · 앱), CAD · AI 스터디" },
-  { when: "학기 말", what: "모은 온도가 가장 높은 사람부터 상품" },
+const timeline = [
+  { when: "1~2주", what: "Fusion 360 설치, 기본 화면과 도구 익히기" },
+  { when: "3~6주", what: "간단한 모델 만들기 (2주마다 하나씩)" },
+  { when: "7~10주", what: "3D 프린터로 직접 출력해 보기" },
+  { when: "11주~", what: "나만의 작품 만들고 사이트에 올리기" },
 ];
 
 const faqs = [
-  { q: "CAD 하나도 몰라도 돼요?", a: "네, 몰라도 OK예요. CAD를 처음 접하는 분도 환영해요. 일단 해보면서 같이 배워요." },
   {
-    q: "원공이라고 원자로만 그리란 법 있나요?",
-    a: "없어요! 로봇, 굿즈, 프로그램, 앱처럼 만들고 싶은 건 뭐든 만들어요. 물론 노심 설계처럼 원자력과 맞닿은 설계도 있어요.",
+    q: "3D 프린팅이나 모델링 경험이 없어도 되나요?",
+    a: "네! 지금 부원들도 모두 처음 시작했어요. 프로그램 설치부터 함께 합니다.",
   },
-  { q: "3D 프린터 써보고 싶은데 어떻게 하나요?", a: "교내 FABLAB 3D 프린터로 직접 출력해 봐요. 자세한 방법은 오픈채팅으로 물어봐 주세요." },
-  { q: "회비가 있나요?", a: `회비는 ${site.fee}이에요.` },
-  { q: "언제, 어디서 모이나요?", a: `${site.meeting}, ${site.place}에서 모여요. (${site.placeNote})` },
-  { q: "선배나 다른 학우도 들어갈 수 있나요?", a: "네, 관심 있는 선배 · 학우 누구나 환영해요. 자유롭게 들어오고 나갈 수 있어요." },
-  { q: "언제 지원할 수 있나요?", a: "상시 모집이라 언제든 지원할 수 있어요." },
+  { q: "회비가 있나요?", a: "아직 정해지지 않았어요. 정해지면 여기에 안내할게요. (임시 답변)" },
+  {
+    q: "노트북이 꼭 필요한가요?",
+    a: "Fusion 360을 쓰려면 노트북이 있으면 좋아요. 없으면 학교 컴퓨터실을 이용하는 방법도 함께 알아봐요. (임시 답변)",
+  },
+  { q: "원자력공학과가 아니어도 들어갈 수 있나요?", a: "아직 정해지지 않았어요. (임시 답변)" },
+  { q: "언제 지원할 수 있나요?", a: "하이픈은 상시 모집이라 언제든 지원할 수 있어요." },
 ];
 
 export default function JoinPage() {
   return (
     <>
-      <PageHeader title="지원하기" description="아이디어를 공유해주세요. 만드는 건 같이 합니다." />
+      <PageHeader title="지원하기" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
 
-      <div className="mx-auto max-w-7xl space-y-20 px-6 py-16 md:space-y-24">
-        <section className="grid gap-10 md:grid-cols-2">
-          <div>
-            <SectionTitle no="01" en="Welcome" title="이런 분 환영해요" />
-            <ul className="border-t border-ink">
-              {welcome.map((w) => (
-                <li key={w} className="flex items-center gap-4 border-b border-ink/15 py-4 text-lg font-medium">
-                  <span className="h-0.5 w-4 bg-accent" aria-hidden />
-                  {w}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SectionTitle no="02" en="Meeting" title="모임 안내" />
-            <table className="w-full border-t border-ink text-left">
-              <tbody>
-                <Row label="정기모임" value={site.meeting} />
-                <Row label="장소" value={site.place} note={site.placeNote} />
-                <Row label="회비" value={site.fee} />
-                <Row label="모집" value="상시 모집" />
-              </tbody>
-            </table>
-          </div>
+      <div className="mx-auto max-w-7xl space-y-20 px-6 py-16">
+        <section>
+          <SectionTitle title="하이픈에서 배우는 것" en="WHAT YOU LEARN" />
+          <ol className="grid gap-px bg-ink/15 sm:grid-cols-3">
+            {learnings.map((item, i) => (
+              <li key={item.title} className="bg-paper p-6 sm:p-8">
+                <p className="font-mono text-3xl font-bold text-ink/25">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-4 text-lg font-bold text-ink">{item.title}</p>
+                <p className="mt-2 leading-relaxed text-ink/70">{item.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section>
-          <SectionTitle no="03" en="Flow" title="이렇게 활동해요" />
+          <SectionTitle title="한 학기 활동 흐름 (예시)" en="SEMESTER" />
           <table className="w-full border-t border-ink text-left">
             <tbody>
-              {flow.map((step) => (
-                <Row key={step.when} label={step.when} value={step.what} />
+              {timeline.map((step) => (
+                <tr key={step.when} className="border-b border-ink/15">
+                  <th className="w-28 bg-paper-dark px-4 py-4 font-semibold text-ink sm:w-40">{step.when}</th>
+                  <td className="px-4 py-4 text-ink">{step.what}</td>
+                </tr>
               ))}
             </tbody>
           </table>
         </section>
 
         <section>
-          <SectionTitle no="04" en="FAQ" title="자주 묻는 질문" />
+          <SectionTitle title="자주 묻는 질문" en="FAQ" />
           <div className="border-t border-ink">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/15">
-                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold hover:text-accent [&::-webkit-details-marker]:hidden">
-                  <span className="font-mono text-lg font-bold text-accent">Q</span>
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span className="text-lg font-bold text-accent">Q</span>
                   <span className="flex-1">{faq.q}</span>
                   <span className="text-xl text-ink/50 transition group-open:rotate-45">+</span>
                 </summary>
                 <div className="flex gap-4 bg-paper-dark px-2 py-5 text-ink/80">
-                  <span className="font-mono text-lg font-bold text-ink/40">A</span>
+                  <span className="text-lg font-bold text-ink/40">A</span>
                   <p className="flex-1 leading-relaxed">{faq.a}</p>
                 </div>
               </details>
@@ -89,46 +85,14 @@ export default function JoinPage() {
           </div>
         </section>
 
-        {/* 지원 방법: 신청서 링크가 생기면 site.applyUrl 에 넣으면 버튼이 바로 연결돼요 */}
-        <section id="apply" className="scroll-mt-28 grid gap-px border border-ink bg-ink md:grid-cols-2">
-          <div className="bg-brand-dark p-8 text-white md:p-10">
-            <p className="label text-white/60">Apply</p>
-            <p className="mt-3 text-2xl font-extrabold">동아리 가입 신청서</p>
-            {site.applyUrl ? (
-              <a href={site.applyUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-6 bg-white px-7 py-4 font-bold text-brand-dark hover:bg-brand-light">
-                신청서 작성하기 <span aria-hidden>↗</span>
-              </a>
-            ) : (
-              <p className="mt-4 text-white/70">신청서 링크를 준비하고 있어요. 그동안은 오른쪽 오픈채팅으로 말씀해 주세요.</p>
-            )}
+        <section className="flex flex-col items-start justify-between gap-6 bg-brand-dark px-8 py-10 text-white md:flex-row md:items-center">
+          <div>
+            <p className="text-2xl font-bold">지원하기</p>
+            <p className="mt-2 text-white/70">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>
           </div>
-          <div className="bg-paper p-8 md:p-10">
-            <p className="label text-ink/50">Question</p>
-            <p className="mt-3 text-2xl font-extrabold">궁금한 건 1:1로</p>
-            <p className="mt-2 text-ink/70">질문용 오픈채팅과 공식 인스타그램으로 언제든 물어보세요.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={site.openChatUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-6 bg-brand px-7 py-4 font-bold text-white hover:bg-brand-dark">
-                오픈채팅 <span aria-hidden>↗</span>
-              </a>
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-6 border border-ink px-7 py-4 font-bold hover:bg-ink hover:text-paper">
-                {site.instagramHandle} <span aria-hidden>↗</span>
-              </a>
-            </div>
-          </div>
+          <ApplyButton inverted />
         </section>
       </div>
     </>
-  );
-}
-
-function Row({ label, value, note }: { label: string; value: string; note?: string }) {
-  return (
-    <tr className="border-b border-ink/15">
-      <th className="w-28 bg-paper-dark px-4 py-4 font-semibold text-ink/80 sm:w-36">{label}</th>
-      <td className="px-4 py-4">
-        {value}
-        {note && <span className="mt-1 block text-sm text-ink/50">* {note}</span>}
-      </td>
-    </tr>
   );
 }

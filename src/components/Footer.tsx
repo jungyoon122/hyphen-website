@@ -32,10 +32,9 @@ export default function Footer() {
         <div>
           <p className="label text-white/40">Contact</p>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li>정기모임 · {site.meeting}</li>
-            <li>장소 · {site.place}</li>
-            <li><a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white">인스타 {site.instagramHandle} ↗</a></li>
-            <li><a href={site.openChatUrl} target="_blank" rel="noreferrer" className="hover:text-white">질문용 1:1 오픈채팅 ↗</a></li>
+            <li>{site.place}</li>
+            <li>{site.email}</li>
+            <li>{site.instagramHandle}</li>
           </ul>
         </div>
       </div>
