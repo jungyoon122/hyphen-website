@@ -38,15 +38,15 @@ export default function JoinPage() {
     <>
       <PageHeader title="지원하기" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
 
-      <div className="mx-auto max-w-6xl space-y-20 px-5 py-16">
+      <div className="mx-auto max-w-7xl space-y-20 px-6 py-16">
         <section>
           <SectionTitle title="하이픈에서 배우는 것" en="WHAT YOU LEARN" />
-          <ol className="grid gap-px bg-gray-200 sm:grid-cols-3">
+          <ol className="grid gap-px bg-ink/15 sm:grid-cols-3">
             {learnings.map((item, i) => (
-              <li key={item.title} className="bg-white p-6 sm:p-8">
-                <p className="text-3xl font-bold text-gray-300">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-4 text-lg font-bold text-gray-900">{item.title}</p>
-                <p className="mt-2 leading-relaxed text-gray-600">{item.text}</p>
+              <li key={item.title} className="bg-paper p-6 sm:p-8">
+                <p className="font-mono text-3xl font-bold text-ink/25">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-4 text-lg font-bold text-ink">{item.title}</p>
+                <p className="mt-2 leading-relaxed text-ink/70">{item.text}</p>
               </li>
             ))}
           </ol>
@@ -54,12 +54,12 @@ export default function JoinPage() {
 
         <section>
           <SectionTitle title="한 학기 활동 흐름 (예시)" en="SEMESTER" />
-          <table className="w-full border-t-2 border-gray-900 text-left">
+          <table className="w-full border-t border-ink text-left">
             <tbody>
               {timeline.map((step) => (
-                <tr key={step.when} className="border-b border-gray-200">
-                  <th className="w-28 bg-brand-light px-4 py-4 font-semibold text-brand-dark sm:w-40">{step.when}</th>
-                  <td className="px-4 py-4 text-gray-800">{step.what}</td>
+                <tr key={step.when} className="border-b border-ink/15">
+                  <th className="w-28 bg-paper-dark px-4 py-4 font-semibold text-ink sm:w-40">{step.when}</th>
+                  <td className="px-4 py-4 text-ink">{step.what}</td>
                 </tr>
               ))}
             </tbody>
@@ -68,16 +68,16 @@ export default function JoinPage() {
 
         <section>
           <SectionTitle title="자주 묻는 질문" en="FAQ" />
-          <div className="border-t-2 border-gray-900">
+          <div className="border-t border-ink">
             {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-gray-200">
-                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-gray-900 hover:text-brand [&::-webkit-details-marker]:hidden">
-                  <span className="text-lg font-bold text-brand">Q</span>
+              <details key={faq.q} className="group border-b border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span className="text-lg font-bold text-accent">Q</span>
                   <span className="flex-1">{faq.q}</span>
-                  <span className="text-gray-400 transition group-open:rotate-180">⌄</span>
+                  <span className="text-xl text-ink/50 transition group-open:rotate-45">+</span>
                 </summary>
-                <div className="flex gap-4 bg-brand-light px-2 py-5 text-gray-700">
-                  <span className="text-lg font-bold text-gray-400">A</span>
+                <div className="flex gap-4 bg-paper-dark px-2 py-5 text-ink/80">
+                  <span className="text-lg font-bold text-ink/40">A</span>
                   <p className="flex-1 leading-relaxed">{faq.a}</p>
                 </div>
               </details>
@@ -88,7 +88,7 @@ export default function JoinPage() {
         <section className="flex flex-col items-start justify-between gap-6 bg-brand-dark px-8 py-10 text-white md:flex-row md:items-center">
           <div>
             <p className="text-2xl font-bold">지원하기</p>
-            <p className="mt-2 text-gray-300">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>
+            <p className="mt-2 text-white/70">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>
           </div>
           <ApplyButton inverted />
         </section>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// 각 페이지 맨 위의 제목 영역입니다. (홈 > 페이지 이름 표시 포함)
+// 각 페이지 맨 위의 제목 영역입니다. (HOME / 페이지 이름 표시 포함)
 export default function PageHeader({
   title,
   description,
@@ -11,21 +11,21 @@ export default function PageHeader({
   parent?: { href: string; label: string };
 }) {
   return (
-    <section className="border-b border-gray-200 bg-brand-light">
-      <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
-        <p className="text-xs text-gray-500">
-          <Link href="/" className="hover:text-brand">홈</Link>
+    <section className="border-b border-ink">
+      <div className="mx-auto max-w-7xl px-6 pb-10 pt-8 md:pb-14 md:pt-10">
+        <p className="label text-ink/50">
+          <Link href="/" className="hover:text-ink">Home</Link>
           {parent && (
             <>
-              <span className="mx-2">›</span>
-              <Link href={parent.href} className="hover:text-brand">{parent.label}</Link>
+              <span className="mx-2">/</span>
+              <Link href={parent.href} className="hover:text-ink">{parent.label}</Link>
             </>
           )}
-          <span className="mx-2">›</span>
-          <span className="text-gray-700">{title}</span>
+          <span className="mx-2">/</span>
+          <span className="text-ink">{title}</span>
         </p>
-        <h1 className="mt-3 text-3xl font-bold text-brand-dark md:text-4xl">{title}</h1>
-        {description && <p className="mt-3 text-gray-600">{description}</p>}
+        <h1 className="mt-8 text-4xl font-extrabold tracking-[-0.03em] md:mt-12 md:text-6xl">{title}</h1>
+        {description && <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink/70">{description}</p>}
       </div>
     </section>
   );
