@@ -44,7 +44,6 @@ export default function Home() {
           </div>
 
           <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-14 pt-16 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:py-20">
-            <span className="label absolute left-5 top-4 text-white/50">Fig. 01 — Logo</span>
             <span className="label absolute right-5 top-4 text-white/50">H·Y·P·H·E·N</span>
             <LogoFigure />
           </div>
@@ -60,7 +59,7 @@ export default function Home() {
                 <span className="mr-3 text-ink">{String(i + 1).padStart(2, "0")}</span>
                 <span className="hidden sm:inline">{stat.en}</span>
               </p>
-              <p className="mt-4 font-mono text-[18px] font-bold tracking-tight sm:text-4xl md:mt-5 md:text-5xl">
+              <p className={`mt-4 text-[18px] font-bold tracking-tight sm:text-4xl md:mt-5 md:text-5xl ${/\d/.test(stat.value) ? "font-mono" : "font-sans font-extrabold"}`}>
                 {stat.value}
                 {stat.unit && <span className="ml-1 font-sans text-xs font-bold sm:ml-2 sm:text-lg">{stat.unit}</span>}
               </p>

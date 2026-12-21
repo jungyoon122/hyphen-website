@@ -17,7 +17,7 @@ export const site = {
   // 숫자 강조 영역
   stats: [
     { value: "2026.08.31", label: "창립", en: "ESTABLISHED" },
-    { value: "13", unit: "명", label: "부원", en: "MEMBERS" },
+    { value: "상시", label: "모집 중", en: "RECRUITING" },
     { value: "2", unit: "주마다", label: "정기 모델링", en: "REGULAR SESSION" },
   ],
 
