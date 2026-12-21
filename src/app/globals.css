@@ -22,10 +22,10 @@
   --color-brand-light: #f3f5f8;
   --color-accent: #3a7bc8;
 
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
-    system-ui, -apple-system, sans-serif;
+  /* 글꼴은 layout.tsx에서 불러와요 (본고딕 = Noto Sans KR) */
+  --font-sans: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   /* 영어 라벨·숫자용 고정폭 글꼴 (도면에 적힌 글씨 느낌) */
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: var(--font-plex), "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 /* 다크 모드 색 — 바탕은 어둡게, 글자·선은 밝게 바꿔요 */
