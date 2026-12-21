@@ -6,16 +6,16 @@ import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/lib/site";
 
 // 메인 페이지 ( / ) — 새 디자인 시안
-// 방향: 따뜻한 종이색 바탕 + 검정 선 + 주황 한 가지. 설계 도면처럼 칸을 선으로 나눴어요.
+// 방향: 흰 바탕 + 남색(원래 사이트 색감). 설계 도면처럼 칸을 선으로 나눴어요.
 export default function Home() {
   const titleLines = site.heroTitle.split("\n");
   return (
     <>
       {/* 1. 대문: 왼쪽 문구, 오른쪽 로고 도면 */}
-      <section className="border-b border-ink">
+      <section className="border-b border-ink bg-brand-dark text-white">
         <div className="mx-auto grid max-w-7xl md:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col justify-between px-6 pb-12 pt-10 md:py-16 md:pr-14">
-            <div className="label flex flex-wrap gap-x-6 gap-y-1 text-ink/60">
+            <div className="label flex flex-wrap gap-x-6 gap-y-1 text-white/60">
               <span>[ 3D Printing Club ]</span>
               <span>Est. 2026.08.31</span>
             </div>
@@ -25,7 +25,7 @@ export default function Home() {
                   i === titleLines.length - 1 ? (
                     <span key={i} className="mt-1 flex items-center gap-4">
                       {/* 하이픈 이름 그대로, 짧은 가로 막대(-) */}
-                      <span className="inline-block h-[0.14em] w-[0.9em] bg-signal" aria-hidden />
+                      <span className="inline-block h-[0.14em] w-[0.9em] bg-[#7fb0e8]" aria-hidden />
                       {line}
                     </span>
                   ) : (
@@ -33,19 +33,19 @@ export default function Home() {
                   ),
                 )}
               </h1>
-              <p className="mt-7 max-w-md text-[17px] leading-relaxed text-ink/70">{site.heroSubtitle}</p>
+              <p className="mt-7 max-w-md text-[17px] leading-relaxed text-white/75">{site.heroSubtitle}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <ApplyButton />
-                <Link href="/about" className="inline-flex items-center gap-6 border border-ink px-7 py-4 font-bold hover:bg-ink hover:text-paper">
+                <ApplyButton inverted />
+                <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10">
                   동아리 소개 <span aria-hidden>→</span>
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center border-t border-ink px-10 pb-6 pt-14 md:border-l md:border-t-0 md:px-14 md:pt-20">
-            <span className="label absolute left-5 top-4 text-ink/50">Fig. 01 — Logo</span>
-            <span className="label absolute right-5 top-4 text-ink/50">H·Y·P·H·E·N</span>
+          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-6 pt-14 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:pt-20">
+            <span className="label absolute left-5 top-4 text-white/50">Fig. 01 — Logo</span>
+            <span className="label absolute right-5 top-4 text-white/50">H·Y·P·H·E·N</span>
             <LogoFigure />
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function Home() {
       </section>
 
       {/* 3. 상시 모집 띠 (사이트에서 가장 눈에 띄는 곳) */}
-      <section className="bg-signal">
+      <section className="bg-brand text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="label font-bold">● Now recruiting — 상시 모집 중</p>
@@ -81,7 +81,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap gap-3">
             <ApplyButton inverted />
-            <Link href="/join" className="inline-flex items-center gap-6 border border-ink px-7 py-4 font-bold hover:bg-ink hover:text-paper">
+            <Link href="/join" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10">
               신입생 안내 <span aria-hidden>→</span>
             </Link>
           </div>
@@ -155,7 +155,7 @@ function QuickLink({ href, title, text, shape, external = false, no }: QuickLink
   const body = (
     <>
       <span className="label text-ink/40 group-hover:text-paper/50">{String(no).padStart(2, "0")}</span>
-      <span className={`h-2.5 w-2.5 bg-ink group-hover:bg-signal ${shapeClass}`} aria-hidden />
+      <span className={`h-2.5 w-2.5 bg-ink group-hover:bg-white ${shapeClass}`} aria-hidden />
       <span className="min-w-0">
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-ink/50 group-hover:text-paper/60">{text}</span>

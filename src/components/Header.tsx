@@ -43,9 +43,9 @@ export default function Header() {
           {apply && (
             <Link
               href={apply.href}
-              className="flex items-center gap-3 bg-ink px-8 text-[16px] font-bold text-paper hover:bg-signal hover:text-ink"
+              className="flex items-center gap-3 bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark"
             >
-              <span className="h-2.5 w-2.5 bg-signal" aria-hidden />
+              <span className="h-2.5 w-2.5 bg-white" aria-hidden />
               {apply.label}
             </Link>
           )}
@@ -63,10 +63,10 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 border-t border-ink/15 px-6 py-4 text-lg font-bold ${
-                  item.highlight ? "bg-ink text-paper" : ""
+                  item.highlight ? "bg-brand text-white" : ""
                 }`}
               >
-                <span className={`label ${item.highlight ? "text-signal" : "text-ink/40"}`}>
+                <span className={`label ${item.highlight ? "text-white/60" : "text-ink/40"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {item.label}
