@@ -28,14 +28,14 @@ export default function Home() {
             </div>
           </div>
           {/* 하이픈 로고 (검은색↔흰색을 바꾼 흰색 로고) */}
-          <div className="order-first flex items-center justify-center px-5 pt-14 md:order-none md:border-l md:border-white/10 md:px-12 md:pt-0">
+          <div className="order-first flex items-center justify-center px-5 pt-14 md:order-none md:border-l md:border-white/10 md:px-12 md:py-14">
             <Image
-              src="/images/hyphen-logo-white.png"
+              src="/images/hyphen-logo-circle-white.png"
               alt="하이픈 로고"
-              width={1477}
-              height={283}
+              width={1582}
+              height={1602}
               priority
-              className="h-auto w-full max-w-[260px] md:max-w-[420px]"
+              className="h-auto w-full max-w-[220px] md:max-w-[380px]"
             />
           </div>
         </div>
