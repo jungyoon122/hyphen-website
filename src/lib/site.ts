@@ -27,9 +27,9 @@ export const site = {
   // 한양대학교 원자력공학과 홈페이지
   deptUrl: "https://nuclear.hanyang.ac.kr/ko",
 
-  // 인스타그램 주소 (TODO: 실제 계정으로 바꾸기)
-  instagramUrl: "https://www.instagram.com/",
-  instagramHandle: "@hyphen_hanyang (임시)",
+  // 인스타그램 주소
+  instagramUrl: "https://www.instagram.com/hy_phen0831/",
+  instagramHandle: "@hy_phen0831",
 
   // 연락처, 활동 장소 (TODO)
   email: "hyphen@example.com (임시)",

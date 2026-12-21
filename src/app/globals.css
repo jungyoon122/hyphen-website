@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* 다크 모드: <html class="dark"> 일 때 dark: 로 시작하는 꾸밈이 적용돼요 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
   새 디자인 시안 색상 — 여기 숫자만 바꾸면 사이트 전체 색이 바뀌어요.
   (원래 사이트 색감: 흰 바탕 + 남색)
@@ -23,6 +26,14 @@
     system-ui, -apple-system, sans-serif;
   /* 영어 라벨·숫자용 고정폭 글꼴 (도면에 적힌 글씨 느낌) */
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* 다크 모드 색 — 바탕은 어둡게, 글자·선은 밝게 바꿔요 */
+.dark {
+  --color-paper: #0e1219;
+  --color-paper-dark: #161b24;
+  --color-ink: #e6ebf2;
+  color-scheme: dark;
 }
 
 html {
@@ -49,7 +60,7 @@ body {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 5px,
-    rgb(10 36 64 / 0.07) 5px 6px
+    color-mix(in srgb, var(--color-ink) 8%, transparent) 5px 6px
   );
 }
 
