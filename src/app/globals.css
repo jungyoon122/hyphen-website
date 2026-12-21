@@ -64,18 +64,62 @@ body {
   );
 }
 
-/* ───────── 대문 로고 나타나기 (src/components/LogoFigure.tsx) ───────── */
-.logo-figure img {
-  animation: fig-in 0.8s ease-out both;
+/* ───────── 대문 로고 3D 프린팅 (src/components/LogoFigure.tsx) ─────────
+   한 바퀴 15초. 반복 간격을 바꾸려면 아래 15s 네 군데를 같이 바꾸면 돼요.
+   0~8%   설계도(점선 원 + 윤곽 글자)만 보임
+   8~28%  아래에서 위로 로고가 쌓임 (노즐 빛줄기가 올라감)
+   28~96% 완성된 로고가 머묾
+   96~100% 로고가 사라지고 다시 설계도로 */
+.logo-figure {
+  container-type: inline-size;
 }
-@keyframes fig-in {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+.logo-outline {
+  font-size: 13cqw;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #8fc0ff;
+  animation: logo-outline 15s linear infinite;
+}
+.logo-blueprint {
+  animation: logo-blueprint 15s linear infinite;
+}
+.logo-print {
+  animation: logo-print 15s linear infinite;
+}
+.logo-nozzle {
+  animation: logo-nozzle 15s linear infinite;
+}
+@keyframes logo-print {
+  0%, 8% { clip-path: inset(100% 0 0 0); opacity: 1; }
+  28% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes logo-nozzle {
+  0%, 7.9% { top: 100%; opacity: 0; }
+  8% { top: 100%; opacity: 1; }
+  28% { top: 0%; opacity: 1; }
+  28.1%, 100% { top: 0%; opacity: 0; }
+}
+/* 노즐이 글자 줄(41.5~59%)을 지나가는 동안 윤곽 글자가 사라짐 */
+@keyframes logo-outline {
+  0%, 16.3% { opacity: 1; }
+  19.7%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes logo-blueprint {
+  0%, 26% { opacity: 1; }
+  29%, 96% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-figure *,
-  .logo-figure img {
+  .logo-figure * {
     animation: none !important;
+  }
+  .logo-outline,
+  .logo-blueprint,
+  .logo-nozzle {
+    display: none;
   }
 }
