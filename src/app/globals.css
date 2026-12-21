@@ -21,6 +21,8 @@
   --color-brand-dark: #0a2440;
   --color-brand-light: #f3f5f8;
   --color-accent: #3a7bc8;
+  /* 인스타 게시물과 맞춘 주황. 대문의 "직접" 강조와 짧은 막대에만 써요 */
+  --color-hot: #ff6a1f;
 
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     system-ui, -apple-system, sans-serif;

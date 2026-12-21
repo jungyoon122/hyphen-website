@@ -8,16 +8,16 @@ export default function EnglishPage() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
       <p className="label text-ink/50">English</p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-6xl">HYPHEN</h1>
+      <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-6xl">HY-PHEN</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-        HYPHEN is a 3D printing club in the Department of Nuclear Engineering at Hanyang University, founded on
-        August 31, 2026. Every two weeks, members design a simple 3D model together and print it. No experience is
-        needed. We recruit new members all year round.
+        HY-PHEN (Hanyang · Printing &amp; · Hardware · Engineering · Network) is the first design and engineering
+        club of the Department of Nuclear Engineering at Hanyang University. We design with CAD and AI, and build
+        with 3D printing and hardware. No experience needed — we recruit all year round.
       </p>
       <dl className="mt-12 grid max-w-2xl border-t border-ink sm:grid-cols-3">
         {[
-          ["Established", "2026.08.31"],
-          ["Sessions", "Every 2 weeks"],
+          ["Started", "Sep 2026"],
+          ["Meetings", "Every other Thu, 7–8 PM"],
           ["Instagram", site.instagramHandle],
         ].map(([k, v]) => (
           <div key={k} className="border-b border-ink/15 py-4 sm:pr-6">
