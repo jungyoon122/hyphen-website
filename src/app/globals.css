@@ -1,17 +1,39 @@
 @import "tailwindcss";
 
+/* 다크 모드: <html class="dark"> 일 때 dark: 로 시작하는 꾸밈이 적용돼요 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
-  사이트 색상은 여기서 한 번에 바꿀 수 있어요.
-  brand = 대표 색(남색), brand-dark = 진한 대표 색, brand-light = 아주 옅은 배경색,
-  accent = 작은 강조(라벨, 밑줄)에 쓰는 색
+  새 디자인 시안 색상 — 여기 숫자만 바꾸면 사이트 전체 색이 바뀌어요.
+  (원래 사이트 색감: 흰 바탕 + 남색)
+  paper  = 바탕(흰색)
+  ink    = 글자·선(진한 남색)
+  signal = 작은 강조(밝은 파랑). 로고 읽기 안내선, 작은 네모 표시에 씁니다.
+  brand/accent 는 다른 페이지들이 쓰던 이름이라 새 색으로 이어 붙여 둔 것이에요.
 */
 @theme {
+  --color-paper: #ffffff;
+  --color-paper-dark: #f3f5f8;
+  --color-ink: #0a2440;
+  --color-signal: #3a7bc8;
+
   --color-brand: #0e3a6b;
   --color-brand-dark: #0a2440;
   --color-brand-light: #f3f5f8;
   --color-accent: #3a7bc8;
+
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     system-ui, -apple-system, sans-serif;
+  /* 영어 라벨·숫자용 고정폭 글꼴 (도면에 적힌 글씨 느낌) */
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* 다크 모드 색 — 바탕은 어둡게, 글자·선은 밝게 바꿔요 */
+.dark {
+  --color-paper: #0e1219;
+  --color-paper-dark: #161b24;
+  --color-ink: #e6ebf2;
+  color-scheme: dark;
 }
 
 html {
@@ -19,7 +41,41 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #222222;
+  background: var(--color-paper);
+  color: var(--color-ink);
   letter-spacing: -0.01em;
+}
+
+/* 영어 소제목 라벨: 작은 고정폭 대문자 */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 3D 프린터가 한 층씩 쌓은 결 모양 (사진이 없을 때 자리 채움) */
+.layer-lines {
+  background-color: var(--color-paper-dark);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 5px,
+    color-mix(in srgb, var(--color-ink) 8%, transparent) 5px 6px
+  );
+}
+
+/* ───────── 대문 로고 나타나기 (src/components/LogoFigure.tsx) ───────── */
+.logo-figure img {
+  animation: fig-in 0.8s ease-out both;
+}
+@keyframes fig-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-figure *,
+  .logo-figure img {
+    animation: none !important;
+  }
 }

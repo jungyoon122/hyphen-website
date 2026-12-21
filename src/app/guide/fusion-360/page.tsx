@@ -72,11 +72,11 @@ export default function Fusion360GuidePage() {
       <PageHeader
         title="Fusion 360 설치 가이드"
         description="학생은 Fusion을 무료로 사용할 수 있습니다. 아래 순서대로 따라 해 보세요."
-        parent={{ href: "/guide", label: "가이드" }}
+        parent={{ href: "/guide", label: "자료실" }}
       />
 
-      <div className="mx-auto max-w-4xl space-y-20 px-5 py-16">
-        <p className="border-l-4 border-accent bg-brand-light px-5 py-4 text-sm leading-relaxed text-gray-700">
+      <div className="mx-auto max-w-7xl space-y-20 px-6 py-16 [&>*]:max-w-4xl">
+        <p className="border-l-4 border-accent bg-paper-dark px-6 py-4 text-sm leading-relaxed text-ink/80">
           오토데스크 사이트 화면은 자주 바뀝니다. 아래 설명과 조금 다르면 비슷한 버튼을 찾아 눌러 주세요.
           막히는 부분은 동아리 단톡방에 질문해 주세요.
         </p>
@@ -86,10 +86,10 @@ export default function Fusion360GuidePage() {
           <ol className="space-y-12">
             {licenseSteps.map((step, i) => (
               <li key={step.title} className="grid gap-4 md:grid-cols-[64px_1fr]">
-                <p className="text-3xl font-bold text-brand">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-mono text-3xl font-bold text-accent">{String(i + 1).padStart(2, "0")}</p>
                 <div>
-                  <p className="text-lg font-bold text-gray-900">{step.title}</p>
-                  <p className="mt-2 leading-relaxed text-gray-700">{step.text}</p>
+                  <p className="text-lg font-bold text-ink">{step.title}</p>
+                  <p className="mt-2 leading-relaxed text-ink/80">{step.text}</p>
                   <ImagePlaceholder label={`스크린샷 자리: ${step.title}`} className="mt-4" />
                 </div>
               </li>
@@ -107,16 +107,16 @@ export default function Fusion360GuidePage() {
 
         <section>
           <SectionTitle title="자주 나는 오류와 해결법" en="TROUBLESHOOTING" />
-          <div className="border-t-2 border-gray-900">
+          <div className="border-t border-ink">
             {troubles.map((t) => (
-              <details key={t.q} className="group border-b border-gray-200">
-                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-gray-900 hover:text-brand [&::-webkit-details-marker]:hidden">
-                  <span className="text-lg font-bold text-brand">Q</span>
+              <details key={t.q} className="group border-b border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-2 py-5 font-semibold text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span className="text-lg font-bold text-accent">Q</span>
                   <span className="flex-1">{t.q}</span>
-                  <span className="text-gray-400 transition group-open:rotate-180">⌄</span>
+                  <span className="text-xl text-ink/50 transition group-open:rotate-45">+</span>
                 </summary>
-                <div className="flex gap-4 bg-brand-light px-2 py-5 text-gray-700">
-                  <span className="text-lg font-bold text-gray-400">A</span>
+                <div className="flex gap-4 bg-paper-dark px-2 py-5 text-ink/80">
+                  <span className="text-lg font-bold text-ink/40">A</span>
                   <p className="flex-1 leading-relaxed">{t.a}</p>
                 </div>
               </details>
@@ -124,7 +124,7 @@ export default function Fusion360GuidePage() {
           </div>
         </section>
 
-        <Link href="/guide" className="inline-flex border border-gray-300 px-6 py-3 font-semibold text-gray-800 hover:border-brand hover:text-brand">
+        <Link href="/guide" className="inline-flex border border-ink/25 px-6 py-3 font-semibold text-ink hover:border-ink hover:text-accent">
           목록으로
         </Link>
       </div>
@@ -135,11 +135,11 @@ export default function Fusion360GuidePage() {
 function InstallCard({ title, steps }: { title: string; steps: string[] }) {
   return (
     <div>
-      <p className="border-b border-gray-300 pb-3 text-lg font-bold text-gray-900">{title}</p>
-      <ol className="mt-4 space-y-3 text-gray-700">
+      <p className="border-b border-ink/25 pb-3 text-lg font-bold text-ink">{title}</p>
+      <ol className="mt-4 space-y-3 text-ink/80">
         {steps.map((s, i) => (
           <li key={s} className="flex gap-3">
-            <span className="font-bold text-brand">{i + 1}.</span>
+            <span className="font-bold text-accent">{i + 1}.</span>
             <span className="flex-1 leading-relaxed">{s}</span>
           </li>
         ))}
