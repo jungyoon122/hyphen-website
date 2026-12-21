@@ -9,13 +9,15 @@ export default function Header() {
       {/* 맨 위 얇은 띠 */}
       <div className="hidden bg-brand-dark text-xs text-gray-300 md:block">
         <div className="mx-auto flex h-8 max-w-6xl items-center justify-between px-5">
-          {/* 소속 표시 = 누르면 학과 홈페이지로 */}
-          <a href={site.deptUrl} target="_blank" rel="noreferrer" className="hover:text-white">
-            한양대학교 원자력공학과 ↗
-          </a>
-          <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white">
-            Instagram ↗
-          </a>
+          <span>{site.affiliation}</span>
+          <div className="flex gap-5">
+            <a href={site.deptUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+              한양대학교 원자력공학과 ↗
+            </a>
+            <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+              Instagram ↗
+            </a>
+          </div>
         </div>
       </div>
 
