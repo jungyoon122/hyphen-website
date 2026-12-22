@@ -21,8 +21,8 @@ export const site = {
     { value: "2", unit: "주마다", label: "정기 모델링", en: "REGULAR SESSION" },
   ],
 
-  // 지원하기 버튼이 연결될 구글폼 주소 (TODO: 실제 구글폼 주소로 바꾸기)
-  applyUrl: "https://forms.gle/REPLACE_ME",
+  // 지원하기 버튼이 연결될 구글폼 주소. 여기만 바꾸면 모든 지원하기 버튼에 반영돼요.
+  applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLScStcFeNARxsCof8dM_fnzgXJBnoGq52EXqSFwxQ-jlCHIYrQ/viewform",
 
   // 한양대학교 원자력공학과 홈페이지
   deptUrl: "https://nuclear.hanyang.ac.kr/ko",
@@ -38,12 +38,13 @@ export const site = {
 
 // 상단 메뉴. 순서를 바꾸거나 이름을 고치려면 여기만 수정하세요.
 // highlight: true 인 메뉴는 색을 달리해서 눈에 띄게 보여 줘요.
+// newTab: true 인 메뉴는 새 창으로 열려요. (지원하기 → 구글폼)
 export const navItems = [
   { href: "/about", label: "소개" },
   { href: "/projects", label: "활동" },
   { href: "/guide", label: "자료실" },
   { href: "/notice", label: "게시판" },
-  { href: "/join", label: "지원하기", highlight: true },
+  { href: site.applyUrl, label: "지원하기", highlight: true, newTab: true },
 ];
 
 // 게시판 글 (TODO: 지금은 화면을 보여 주기 위한 "예시 글"이에요.

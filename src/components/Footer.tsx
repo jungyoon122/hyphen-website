@@ -16,7 +16,14 @@ export default function Footer() {
           <ul className="mt-4 space-y-2">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-white/70">{item.label}</Link>
+                <Link
+                  href={item.href}
+                  target={item.newTab ? "_blank" : undefined}
+                  rel={item.newTab ? "noreferrer" : undefined}
+                  className="hover:text-white/70"
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
