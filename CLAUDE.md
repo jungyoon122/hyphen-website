@@ -134,7 +134,7 @@
 ## 8. 수정 올리는 규칙 (2026-12-28 추가)
 
 - 자세한 순서는 `docs/수정-반영-가이드.md`를 따름
-- 커밋 작성자는 `ddonggeul794 <jihwan070529@gmail.com>` (또는 jungyoon122 본인 계정)으로 저장
-  - 작업 시작 전에 `git config user.name "ddonggeul794"`, `git config user.email "jihwan070529@gmail.com"` 설정
-- main에 바로 올리지 말고 `claude/…` 브랜치 → PR → 사용자가 미리보기 확인 후 Merge
-- 합친 뒤 main 커밋의 Vercel 상태가 "Deployment was blocked"이면 원인은 Vercel 화면에서만 보임 → jungyoon122에게 Vercel에서 이유 확인·Redeploy를 부탁하도록 안내 (2026-12-28: 작성자를 바꿔도 막혔으므로 작성자 문제 아님). 빈 커밋을 반복해서 올리지 말 것
+- 커밋 작성자는 실제로 요청한 사람 계정으로 저장 (ddonggeul794 요청이면 `ddonggeul794 <jihwan070529@gmail.com>`)
+- main에 바로 올리지 말고 `claude/…` 브랜치 → PR → 사용자가 미리보기 확인
+- 배포 권한: Vercel 프로젝트는 jungyoon122의 Hobby. main 마지막 커밋 작성자가 Vercel 권한이 없으면 배포가 막힘 ("Git author ddonggeul794 must have access to the project on Vercel"). 그래서 PR 합치기와 Redeploy는 jungyoon122가 하도록 안내
+- 작성자 이름을 바꿔서 이 권한 확인을 피하려 하지 말 것. 권한 문제는 jungyoon122가 Vercel에서 해결할 일
