@@ -136,5 +136,6 @@
 - 자세한 순서는 `docs/수정-반영-가이드.md`를 따름
 - 커밋 작성자는 실제로 요청한 사람 계정으로 저장 (ddonggeul794 요청이면 `ddonggeul794 <jihwan070529@gmail.com>`)
 - main에 바로 올리지 말고 `claude/…` 브랜치 → PR → 사용자가 미리보기 확인
-- 배포 권한: Vercel 프로젝트는 jungyoon122의 Hobby. main 마지막 커밋 작성자가 Vercel 권한이 없으면 배포가 막힘 ("Git author ddonggeul794 must have access to the project on Vercel"). 그래서 PR 합치기와 Redeploy는 jungyoon122가 하도록 안내
+- 배포 권한: Vercel 프로젝트는 jungyoon122의 Hobby. 비공개 레포일 때는 jungyoon122 외 작성자의 배포가 막혔음. 2026-12-28 레포를 공개로 바꾼 뒤 ddonggeul794가 합친 PR #8 배포 성공 → 지금은 두 사람 모두 PR을 합칠 수 있음
+- 공개 레포이므로 비밀 값(API 키 등)은 절대 코드에 넣지 않고 `.env.local`/Vercel 환경 변수에만
 - 작성자 이름을 바꿔서 이 권한 확인을 피하려 하지 말 것. 권한 문제는 jungyoon122가 Vercel에서 해결할 일
