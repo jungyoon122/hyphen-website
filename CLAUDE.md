@@ -130,3 +130,11 @@
 - 사이트 주소(도메인)
 - 운영자 계정 수
 - 외주 페이지 세부 내용
+
+## 8. 수정 올리는 규칙 (2026-12-28 추가)
+
+- 자세한 순서는 `docs/수정-반영-가이드.md`를 따름
+- **커밋 작성자는 반드시 `ddonggeul794 <jihwan070529@gmail.com>`** (또는 jungyoon122 본인 계정). "Claude" 등 다른 이름으로 저장하면 Vercel(Hobby)이 배포를 막음
+  - 작업 시작 전에 `git config user.name "ddonggeul794"`, `git config user.email "jihwan070529@gmail.com"` 설정
+- main에 바로 올리지 말고 `claude/…` 브랜치 → PR → 사용자가 미리보기 확인 후 Merge
+- 합친 뒤 main 커밋의 Vercel 상태가 "Deployment was blocked"이면 작성자 문제이니 위 이름으로 빈 커밋을 올려 다시 배포
