@@ -245,7 +245,12 @@ const steps: Step[] = [
       {
         no: "5-4",
         text: "화면 왼쪽 위 제목 표시줄에 교육용(Education License) 표시가 있는지 확인합니다.",
-        placeholder: "캡처 추가 예정: 교육용 표시가 보이는 Fusion 첫 화면",
+        figure: {
+          src: `${IMG}/fig-10.png`,
+          width: 1280,
+          height: 749,
+          caption: "그림 10. 제목 표시줄의 교육용 라이선스 표시",
+        },
       },
     ],
     note: "교육용 라이선스는 학습 목적으로만 쓸 수 있습니다. 돈을 받는 제작이나 외부 의뢰 작업에는 사용할 수 없습니다.",
