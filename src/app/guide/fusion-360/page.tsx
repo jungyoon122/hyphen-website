@@ -213,7 +213,12 @@ const steps: Step[] = [
             <B>제품 및 서비스</B> 목록에서 <B>Fusion</B>을 찾아 다운로드 버튼을 누릅니다.
           </>
         ),
-        placeholder: "캡처 추가 예정: 제품 목록의 Fusion 다운로드 버튼",
+        figure: {
+          src: `${IMG}/fig-10.png`,
+          width: 1280,
+          height: 720,
+          caption: "그림 10. 제품 및 서비스의 Fusion 다운로드 버튼",
+        },
       },
       { no: "4-3", text: "받은 파일을 실행합니다. Windows는 .exe, Mac은 .dmg 파일입니다." },
       { no: "4-4", text: "화면 안내에 따라 설치를 마칩니다. 설치 중에는 인터넷 연결을 유지하세요." },
@@ -246,10 +251,10 @@ const steps: Step[] = [
         no: "5-4",
         text: "화면 왼쪽 위 제목 표시줄에 교육용(Education License) 표시가 있는지 확인합니다.",
         figure: {
-          src: `${IMG}/fig-10.png`,
+          src: `${IMG}/fig-11.png`,
           width: 1280,
           height: 749,
-          caption: "그림 10. 제목 표시줄의 교육용 라이선스 표시",
+          caption: "그림 11. 제목 표시줄의 교육용 라이선스 표시",
         },
       },
     ],
