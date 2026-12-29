@@ -54,8 +54,6 @@ export default function Header() {
           {apply && (
             <Link
               href={apply.href}
-              target={apply.newTab ? "_blank" : undefined}
-              rel={apply.newTab ? "noreferrer" : undefined}
               className="flex items-center gap-3 bg-brand px-8 text-[16px] font-bold text-white hover:bg-brand-dark"
             >
               <span className="h-2.5 w-2.5 bg-white" aria-hidden />
@@ -75,8 +73,6 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                target={item.newTab ? "_blank" : undefined}
-                rel={item.newTab ? "noreferrer" : undefined}
                 className={`flex items-center gap-3 border-t border-ink/15 px-6 py-4 text-lg font-bold ${
                   item.highlight ? "bg-brand text-white" : ""
                 }`}
