@@ -21,8 +21,8 @@ export const site = {
     { value: "2", unit: "주마다", label: "정기 모델링", en: "REGULAR SESSION" },
   ],
 
-  // 지원하기 버튼이 연결될 구글폼 주소 (TODO: 실제 구글폼 주소로 바꾸기)
-  applyUrl: "https://forms.gle/REPLACE_ME",
+  // 지원하기 버튼이 연결될 구글폼 주소. 여기만 바꾸면 구글폼을 여는 모든 버튼에 반영돼요.
+  applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLScStcFeNARxsCof8dM_fnzgXJBnoGq52EXqSFwxQ-jlCHIYrQ/viewform",
 
   // 한양대학교 원자력공학과 홈페이지
   deptUrl: "https://nuclear.hanyang.ac.kr/ko",

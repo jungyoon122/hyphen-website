@@ -35,7 +35,7 @@ export default function Home() {
               </h1>
               <p className="mt-7 max-w-md text-[17px] leading-relaxed text-white/75">{site.heroSubtitle}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <ApplyButton inverted />
+                <ApplyButton inverted toJoinPage />
                 <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10">
                   동아리 소개 <span aria-hidden>→</span>
                 </Link>

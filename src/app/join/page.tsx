@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ApplyButton from "@/components/ApplyButton";
+import ApplyHint from "@/components/ApplyHint";
 import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
 
@@ -90,9 +91,13 @@ export default function JoinPage() {
             <p className="text-2xl font-bold">지원하기</p>
             <p className="mt-2 text-white/70">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>
           </div>
-          <ApplyButton inverted />
+          <div id="apply-button">
+            <ApplyButton inverted />
+          </div>
         </section>
       </div>
+
+      <ApplyHint targetId="apply-button" />
     </>
   );
 }

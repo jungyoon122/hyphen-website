@@ -16,7 +16,12 @@ export default function Footer() {
           <ul className="mt-4 space-y-2">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-white/70">{item.label}</Link>
+                {/* 맨 아래 메뉴의 지원하기는 구글폼을 바로 열어요 */}
+                {item.highlight ? (
+                  <a href={site.applyUrl} target="_blank" rel="noreferrer" className="hover:text-white/70">{item.label}</a>
+                ) : (
+                  <Link href={item.href} className="hover:text-white/70">{item.label}</Link>
+                )}
               </li>
             ))}
           </ul>
