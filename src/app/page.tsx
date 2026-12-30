@@ -21,7 +21,7 @@ export default function Home() {
               <span>Est. 2026.08.31</span>
             </div>
             <div className="mt-5 md:mt-6">
-              <h1 className="text-[38px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-[clamp(40px,8svh,68px)]">
+              <h1 className="text-[38px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-[clamp(40px,min(8svh,6.5vw),68px)]">
                 {titleLines.map((line, i) =>
                   i === titleLines.length - 1 ? (
                     <span key={i} className="mt-1 flex items-center gap-4">
@@ -34,7 +34,9 @@ export default function Home() {
                   ),
                 )}
               </h1>
-              <p className="mt-4 max-w-md text-base md:mt-5 md:text-[17px] leading-relaxed text-white/75">{site.heroSubtitle}</p>
+              <p className="mt-4 max-w-md text-base md:mt-5 md:text-[17px] leading-relaxed text-white/75">{site.heroSubtitle.split("\n").map((line) => (
+                  <span key={line} className="block text-balance">{line}</span>
+                ))}</p>
               <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
                 <ApplyButton inverted toJoinPage className="max-sm:!gap-3 max-sm:!px-4" />
                 <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10 max-sm:!gap-3 max-sm:!px-4">
