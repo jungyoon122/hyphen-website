@@ -40,7 +40,7 @@ export default function JoinPage() {
       <PageHeader title="지원하기" description="하이픈은 상시 모집 중입니다. 언제든 지원할 수 있습니다." />
 
       <div className="mx-auto max-w-7xl space-y-20 px-6 py-16">
-        <section>
+        <section id="learn" className="scroll-mt-32">
           <SectionTitle title="하이픈에서 배우는 것" en="WHAT YOU LEARN" />
           <ol className="grid gap-px bg-ink/15 sm:grid-cols-3">
             {learnings.map((item, i) => (
@@ -53,7 +53,7 @@ export default function JoinPage() {
           </ol>
         </section>
 
-        <section>
+        <section id="semester" className="scroll-mt-32">
           <SectionTitle title="한 학기 활동 흐름 (예시)" en="SEMESTER" />
           <table className="w-full border-t border-ink text-left">
             <tbody>
@@ -67,7 +67,7 @@ export default function JoinPage() {
           </table>
         </section>
 
-        <section>
+        <section id="faq" className="scroll-mt-32">
           <SectionTitle title="자주 묻는 질문" en="FAQ" />
           <div className="border-t border-ink">
             {faqs.map((faq) => (
@@ -86,7 +86,7 @@ export default function JoinPage() {
           </div>
         </section>
 
-        <section className="flex flex-col items-start justify-between gap-6 bg-brand-dark px-8 py-10 text-white md:flex-row md:items-center">
+        <section id="apply" className="flex scroll-mt-32 flex-col items-start justify-between gap-6 bg-brand-dark px-8 py-10 text-white md:flex-row md:items-center">
           <div>
             <p className="text-2xl font-bold">지원하기</p>
             <p className="mt-2 text-white/70">아래 버튼을 누르면 지원서(구글폼)가 새 창으로 열립니다.</p>

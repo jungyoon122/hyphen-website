@@ -11,16 +11,17 @@ export default function Home() {
   const titleLines = site.heroTitle.split("\n");
   return (
     <>
-      {/* 1. 대문: 왼쪽 문구, 오른쪽 로고 도면 */}
+      {/* 1. 대문: 왼쪽 문구, 오른쪽 로고 도면
+          들어오자마자 버튼과 로고가 다 보이도록, 글자·로고 크기를 화면 높이(svh)에 맞춰요 */}
       <section className="border-b border-ink bg-brand-dark text-white">
         <div className="mx-auto grid max-w-7xl md:grid-cols-[1.15fr_1fr]">
-          <div className="flex flex-col justify-between px-6 pb-12 pt-10 md:py-16 md:pr-14">
+          <div className="flex flex-col justify-between px-6 pb-6 pt-6 md:py-10 md:pr-10">
             <div className="label flex flex-wrap gap-x-6 gap-y-1 text-white/60">
               <span>[ 3D Printing Club ]</span>
               <span>Est. 2026.08.31</span>
             </div>
-            <div className="mt-10 md:mt-16">
-              <h1 className="text-[40px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-6xl md:text-[68px]">
+            <div className="mt-5 md:mt-6">
+              <h1 className="text-[38px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-[clamp(40px,min(8svh,6.5vw),68px)]">
                 {titleLines.map((line, i) =>
                   i === titleLines.length - 1 ? (
                     <span key={i} className="mt-1 flex items-center gap-4">
@@ -33,18 +34,19 @@ export default function Home() {
                   ),
                 )}
               </h1>
-              <p className="mt-7 max-w-md text-[17px] leading-relaxed text-white/75">{site.heroSubtitle}</p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <ApplyButton inverted toJoinPage />
-                <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10">
+              <p className="mt-4 max-w-md text-base md:mt-5 md:text-[17px] leading-relaxed text-white/75">{site.heroSubtitle.split("\n").map((line) => (
+                  <span key={line} className="block text-balance">{line}</span>
+                ))}</p>
+              <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
+                <ApplyButton inverted toJoinPage className="max-sm:!gap-3 max-sm:!px-4" />
+                <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10 max-sm:!gap-3 max-sm:!px-4">
                   동아리 소개 <span aria-hidden>→</span>
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-14 pt-16 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:py-20">
-            <span className="label absolute right-5 top-4 text-white/50">H·Y·P·H·E·N</span>
+          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-5 pt-9 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:pb-6 md:pt-14">
             <LogoFigure />
           </div>
         </div>
@@ -130,7 +132,7 @@ export default function Home() {
 const quickLinks: QuickLinkProps[] = [
   { href: "/guide/fusion-360", title: "Fusion 360 가이드", text: "설치부터 차근차근", shape: "triangle" },
   { href: "/projects", title: "활동 갤러리", text: "부원들이 만든 작품", shape: "square" },
-  { href: "/about#contact", title: "동아리방 위치", text: "활동 장소 · 연락처", shape: "circle" },
+  { href: "/about#contact", title: "연락처", text: "이메일 · 인스타그램", shape: "circle" },
   { href: site.instagramUrl, title: "인스타그램", text: "활동 소식과 사진", shape: "circle", external: true },
   { href: site.deptUrl, title: "원자력공학과 홈페이지", text: "한양대학교 원자력공학과", shape: "square", external: true },
 ];

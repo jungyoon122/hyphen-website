@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHeader title="동아리 소개" description={site.affiliation} />
 
       <div className="mx-auto max-w-7xl space-y-20 px-6 py-16">
-        <section className="grid gap-8 md:grid-cols-[1fr_2fr]">
+        <section id="name" className="grid scroll-mt-32 gap-8 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="label text-ink/50">ABOUT</p>
             <h2 className="mt-2 text-2xl font-bold text-ink">‘하이픈(-)’이라는 이름</h2>
@@ -30,7 +30,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section>
+        <section id="goals" className="scroll-mt-32">
           <SectionTitle title="동아리 목표" en="GOALS" />
           <ol className="grid gap-px bg-ink/15 sm:grid-cols-3">
             {goals.map((goal, i) => (
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </ol>
         </section>
 
-        <section>
+        <section id="activity" className="scroll-mt-32">
           <SectionTitle title="정기 활동" en="ACTIVITY" />
           <div className="grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
             <p className="text-5xl font-bold text-ink">
@@ -56,11 +56,10 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="contact" className="scroll-mt-28">
-          <SectionTitle title="활동 장소 · 연락처" en="CONTACT" />
+        <section id="contact" className="scroll-mt-32">
+          <SectionTitle title="연락처" en="CONTACT" />
           <table className="w-full border-t border-ink text-left">
             <tbody>
-              <Row label="활동 장소" value={site.place} />
               <Row label="이메일" value={site.email} />
               <Row label="인스타그램" value={site.instagramHandle} />
             </tbody>
