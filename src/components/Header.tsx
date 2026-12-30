@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import AuthLink from "./AuthLink";
 import LanguageToggle from "./LanguageToggle";
 import Logo from "./Logo";
 import { DesktopNav, MobileNav } from "./NavMenu";
@@ -28,7 +29,7 @@ export default function Header() {
             <Link href="/" className={util}>Home</Link>
             <ThemeToggle className={util} />
             <LanguageToggle className={util} />
-            <Link href="/login" className="flex items-center bg-white px-4 font-bold text-brand-dark hover:bg-brand-light">로그인</Link>
+            <AuthLink className="flex w-20 items-center justify-center bg-white font-bold text-brand-dark hover:bg-brand-light" />
           </div>
         </div>
       </div>

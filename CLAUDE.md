@@ -96,7 +96,14 @@
 - 모임 일정, 활동 소식 글 목록 (운영자만 작성)
 - 모집 공고는 메인에 있으므로 공지에 넣지 않음
 
-### 운영자 로그인 (`/login`)
+### 로그인·가입 (`/login`, `/signup`, `/account`) — 2026-12-31 결정
+- 부원과 운영자가 같은 로그인 화면을 씀. 가입은 **부원 코드**가 맞아야 됨 (코드 확인은 Supabase 안에서)
+- 권한: `profiles.role` = member(부원) / admin(운영자). 운영자 지정, 부원 코드 바꾸기, 임시 비밀번호는 Supabase SQL Editor에서 (`supabase/01-login.sql` 아래쪽 설명)
+- 데이터를 누가 볼 수 있는지는 화면이 아니라 Supabase 규칙(RLS)으로 막음. 새 표를 만들면 반드시 규칙도 같이 만들 것
+- Supabase 주소와 publishable 키는 공개용이라 `src/lib/supabase.ts`에 둠. secret/service_role 키는 코드에 넣지 않고 Supabase 안에만 보관
+- Vercel 설정을 건드리지 않고 ddonggeul794 혼자 진행할 수 있게 만들 것
+
+### 운영자 로그인 (예전 메모)
 - 2026-12-21 변경: 숨은 주소 대신 오른쪽 맨 위에 "로그인" 버튼을 보이게 둠
 - 사이트 글(프로젝트, 공지) 수정은 로그인한 운영자만 할 수 있게 (실제 로그인 기능은 2단계, Supabase)
 - 로그인 화면은 검색엔진에 나오지 않도록 설정 (noindex)
