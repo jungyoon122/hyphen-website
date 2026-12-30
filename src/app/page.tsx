@@ -130,7 +130,7 @@ export default function Home() {
 const quickLinks: QuickLinkProps[] = [
   { href: "/guide/fusion-360", title: "Fusion 360 가이드", text: "설치부터 차근차근", shape: "triangle" },
   { href: "/projects", title: "활동 갤러리", text: "부원들이 만든 작품", shape: "square" },
-  { href: "/about#contact", title: "동아리방 위치", text: "활동 장소 · 연락처", shape: "circle" },
+  { href: "/about#contact", title: "연락처", text: "이메일 · 인스타그램", shape: "circle" },
   { href: site.instagramUrl, title: "인스타그램", text: "활동 소식과 사진", shape: "circle", external: true },
   { href: site.deptUrl, title: "원자력공학과 홈페이지", text: "한양대학교 원자력공학과", shape: "square", external: true },
 ];

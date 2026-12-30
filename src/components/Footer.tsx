@@ -37,7 +37,6 @@ export default function Footer() {
         <div>
           <p className="label text-white/40">Contact</p>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li>{site.place}</li>
             <li>{site.email}</li>
             <li>{site.instagramHandle}</li>
           </ul>

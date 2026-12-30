@@ -4,6 +4,8 @@
 // "TODO"라고 적힌 곳은 아직 정해지지 않은 임시 값이에요.
 // ──────────────────────────────────────────────
 
+import { guides } from "./guides";
+
 export const site = {
   name: "하이픈",
   nameEn: "HYPHEN",
@@ -31,19 +33,65 @@ export const site = {
   instagramUrl: "https://www.instagram.com/hy_phen0831/",
   instagramHandle: "@hy_phen0831",
 
-  // 연락처, 활동 장소 (TODO)
-  email: "hyphen@example.com (임시)",
-  place: "한양대학교 서울캠퍼스 (정확한 장소 추가 예정)",
+  // 연락처
+  email: "hyphen0831@gmail.com",
 };
 
 // 상단 메뉴. 순서를 바꾸거나 이름을 고치려면 여기만 수정하세요.
 // highlight: true 인 메뉴는 색을 달리해서 눈에 띄게 보여 줘요.
-export const navItems = [
-  { href: "/about", label: "소개" },
-  { href: "/projects", label: "활동" },
-  { href: "/guide", label: "자료실" },
-  { href: "/notice", label: "게시판" },
-  { href: "/join", label: "지원하기", highlight: true },
+// children = 펼쳐지는 하위 메뉴. 주소 뒤의 #이름 은 그 페이지 안의 위치로 바로 가요.
+// ready: false 인 하위 메뉴는 "준비 중"으로 보이고 눌리지 않아요.
+export type NavItem = {
+  href: string;
+  label: string;
+  en: string;
+  highlight?: boolean;
+  children: { href: string; label: string; ready?: boolean }[];
+};
+
+export const navItems: NavItem[] = [
+  {
+    href: "/about",
+    label: "소개",
+    en: "About",
+    children: [
+      { href: "/about#name", label: "하이픈이라는 이름" },
+      { href: "/about#goals", label: "동아리 목표" },
+      { href: "/about#activity", label: "정기 활동" },
+      { href: "/about#contact", label: "연락처" },
+    ],
+  },
+  {
+    href: "/projects",
+    label: "활동",
+    en: "Activity",
+    children: [{ href: "/projects", label: "활동 갤러리" }],
+  },
+  {
+    href: "/guide",
+    label: "자료실",
+    en: "Library",
+    // 자료실 하위 메뉴는 src/lib/guides.ts 의 가이드 목록을 그대로 보여 줘요
+    children: guides.map((g) => ({ href: `/guide/${g.slug}`, label: g.title, ready: g.ready })),
+  },
+  {
+    href: "/notice",
+    label: "게시판",
+    en: "Board",
+    children: [{ href: "/notice", label: "공지사항" }],
+  },
+  {
+    href: "/join",
+    label: "지원하기",
+    en: "Join",
+    highlight: true,
+    children: [
+      { href: "/join#learn", label: "하이픈에서 배우는 것" },
+      { href: "/join#semester", label: "한 학기 활동 흐름" },
+      { href: "/join#faq", label: "자주 묻는 질문" },
+      { href: "/join#apply", label: "지원 폼" },
+    ],
+  },
 ];
 
 // 게시판 글 (TODO: 지금은 화면을 보여 주기 위한 "예시 글"이에요.
