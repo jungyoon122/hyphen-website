@@ -9,9 +9,9 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     localStorage.setItem("theme", isDark ? "dark" : "light");
   }
   return (
-    <button type="button" onClick={toggle} className={className}>
-      <span className="dark:hidden">다크 모드</span>
-      <span className="hidden dark:inline">라이트 모드</span>
+    <button type="button" onClick={toggle} title="다크 모드 켜기/끄기" className={className}>
+      <span className="dark:hidden">다크</span>
+      <span className="hidden dark:inline">라이트</span>
     </button>
   );
 }

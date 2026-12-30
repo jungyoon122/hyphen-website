@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { navItems, site, type NavItem } from "@/lib/site";
+import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 
 // 상단 메뉴 (하위 메뉴가 아래로 펼쳐져요). 메뉴 내용은 src/lib/site.ts 의 navItems 에서 바꿔요.
@@ -109,7 +110,7 @@ export function MobileNav() {
           <div className="grid grid-cols-4 bg-brand-dark text-sm font-semibold text-white">
             <Link href="/" onClick={closeAll} className={utilStyle}>Home</Link>
             <ThemeToggle className={utilStyle} />
-            <Link href="/en" onClick={closeAll} className={utilStyle}>English</Link>
+            <LanguageToggle onSelect={closeAll} className={utilStyle} />
             <Link href="/login" onClick={closeAll} className={utilStyle}>로그인</Link>
           </div>
           <div className="grid grid-cols-2 text-sm font-medium text-ink/80">
