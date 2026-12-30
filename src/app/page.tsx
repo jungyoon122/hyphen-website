@@ -12,15 +12,16 @@ export default function Home() {
   return (
     <>
       {/* 1. 대문: 왼쪽 문구, 오른쪽 로고 도면
-          들어오자마자 버튼과 로고가 다 보이도록, 글자·로고 크기를 화면 높이(svh)에 맞춰요 */}
+          들어오자마자 버튼과 로고가 다 보이도록, 글자·로고 크기를 화면 높이(svh)에 맞춰요.
+          대문이 화면을 꽉 채워서, 아래 숫자 칸은 스크롤해야 나와요 (64px·100px = 상단 바 높이) */}
       <section className="border-b border-ink bg-brand-dark text-white">
-        <div className="mx-auto grid max-w-7xl md:grid-cols-[1.15fr_1fr]">
+        <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-7xl grid-rows-[auto_1fr] md:min-h-[calc(100svh-100px)] md:grid-cols-[1.15fr_1fr] md:grid-rows-1">
           <div className="flex flex-col justify-between px-6 pb-6 pt-6 md:py-10 md:pr-10">
             <div className="label flex flex-wrap gap-x-6 gap-y-1 text-white/60">
               <span>[ 3D Printing Club ]</span>
               <span>Est. 2026.08.31</span>
             </div>
-            <div className="mt-5 md:mt-6">
+            <div className="mt-5 md:my-auto md:pt-6">
               <h1 className="text-[38px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-[clamp(40px,min(8svh,6.5vw),68px)]">
                 {titleLines.map((line, i) =>
                   i === titleLines.length - 1 ? (
