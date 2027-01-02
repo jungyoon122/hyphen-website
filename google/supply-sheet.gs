@@ -80,7 +80,7 @@ function doGet() {
   return ContentService.createTextOutput('하이픈 물품 신청 저장소가 켜져 있어요. 신청은 하이픈 웹사이트에서 해 주세요.');
 }
 
-/** 사이트에서 오는 요청: submit = 신청하기, list = 내 신청 보기 */
+/** 사이트에서 오는 요청: submit = 신청하기, list = 내 신청, all = 들어온 신청(운영자) */
 function doPost(e) {
   let result;
   try {
@@ -88,6 +88,7 @@ function doPost(e) {
     const member = checkMember(req.token);
     if (req.action === 'submit') result = submitRequest(member, req.data || {});
     else if (req.action === 'list') result = { requests: listRequests(member) };
+    else if (req.action === 'all') result = listAllRequests(member);
     else fail('알 수 없는 요청이에요.');
     result.ok = true;
   } catch (err) {
@@ -117,9 +118,9 @@ function checkMember(token) {
     return JSON.parse(res.getContentText());
   };
   const id = ask('/auth/v1/user').id;
-  const rows = ask('/rest/v1/profiles?select=id&id=eq.' + encodeURIComponent(id));
+  const rows = ask('/rest/v1/profiles?select=id,role&id=eq.' + encodeURIComponent(id));
   if (!id || rows.length !== 1) fail('부원만 신청할 수 있어요.');
-  return { id: id };
+  return { id: id, role: rows[0].role };
 }
 
 function openBook() {
@@ -204,13 +205,32 @@ function submitRequest(member, d) {
   }
 }
 
-// 본인이 낸 신청만, 연락처·주소·운영진 메모는 빼고 돌려줘요
+// 내 신청: 본인이 낸 것만, 연락처·주소·운영진 메모는 빼고 돌려줘요
 function listRequests(member) {
   const ss = openBook();
-  const mine = readRows(openSheet(ss, APP_SHEET)).filter(function (r) { return r['회원 ID'] === member.id; });
-  if (!mine.length) return [];
+  return summarize(ss, readRows(openSheet(ss, APP_SHEET)).filter(function (r) { return r['회원 ID'] === member.id; }));
+}
+
+// 들어온 신청: 운영자에게만. 신청마다 시트의 그 줄로 가는 링크를 붙여요
+function listAllRequests(member) {
+  if (member.role !== 'admin') fail('운영자만 볼 수 있어요.');
+  const ss = openBook();
+  const app = openSheet(ss, APP_SHEET);
+  const rows = readRows(app).filter(function (r) { return r['접수번호']; });
+  const url = 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/edit#gid=' + app.sheet.getSheetId();
+  const list = summarize(ss, rows);
+  rows.reverse().forEach(function (r, i) {
+    list[i].name = String(r['이름']);
+    list[i].url = url + '&range=A' + r.row;
+  });
+  return { requests: list, sheetUrl: url };
+}
+
+// 화면에 보여 줄 내용만 골라요 (최근 신청이 위로)
+function summarize(ss, rows) {
+  if (!rows.length) return [];
   const items = readRows(openSheet(ss, ITEM_SHEET));
-  return mine.reverse().map(function (r) {
+  return rows.slice().reverse().map(function (r) {
     return {
       no: r['접수번호'], project: String(r['프로젝트명']), status: r['처리 상태'] || STATUSES[0], total: Number(r['합계']) || 0, delivery: r['수령 방법'],
       date: r['제출 시각'] instanceof Date ? Utilities.formatDate(r['제출 시각'], 'Asia/Seoul', 'yyyy.MM.dd') : '',
@@ -222,8 +242,8 @@ function listRequests(member) {
 function readRows(s) {
   const n = s.sheet.getLastRow() - 1;
   if (n < 1) return [];
-  return s.sheet.getRange(2, 1, n, s.headers.length).getValues().map(function (row) {
-    const o = {};
+  return s.sheet.getRange(2, 1, n, s.headers.length).getValues().map(function (row, i) {
+    const o = { row: i + 2 }; // 시트에서 몇 번째 줄인지
     Object.keys(s.col).forEach(function (h) { o[h] = row[s.col[h] - 1]; });
     return o;
   });

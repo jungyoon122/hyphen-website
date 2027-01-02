@@ -22,12 +22,14 @@ export type SupplyRequest = {
   total: number;
   delivery: string;
   items: { name: string; qty: number }[];
+  name?: string; // 신청한 사람 (운영자에게만 와요)
+  url?: string; // 구글 시트의 그 줄 (운영자에게만 와요)
 };
 
 // 신청한 사람에게 그대로 보여 줄 수 있는 오류
 export class SupplyError extends Error {}
 
-async function call<T>(action: "submit" | "list", data?: object): Promise<T> {
+async function call<T>(action: "submit" | "list" | "all", data?: object): Promise<T> {
   const { data: auth } = await getSupabase().auth.getSession();
   if (!auth.session) throw new SupplyError("로그인이 끝났어요. 다시 로그인해 주세요.");
   // Apps Script는 글자(text/plain)로 보내야 다른 사이트의 요청을 받아 줘요
@@ -38,4 +40,5 @@ async function call<T>(action: "submit" | "list", data?: object): Promise<T> {
 }
 
 export const submitSupply = (data: object) => call<{ no: string; total: number }>("submit", data);
-export const loadMySupplies = () => call<{ requests: SupplyRequest[] }>("list").then((r) => r.requests);
+export type SupplyList = { requests: SupplyRequest[]; sheetUrl?: string };
+export const loadSupplies = (kind: "list" | "all") => call<SupplyList>(kind);
