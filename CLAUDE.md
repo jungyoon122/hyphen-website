@@ -98,7 +98,7 @@
 
 ### 로그인·가입 (`/login`, `/signup`, `/account`) — 2026-12-31 결정
 - 부원과 운영자가 같은 로그인 화면을 씀. 가입은 **부원 코드**가 맞아야 됨 (코드 확인은 Supabase 안에서)
-- 권한: `profiles.role` = member(부원) / admin(운영자). 운영자 지정, 부원 코드 바꾸기, 임시 비밀번호는 Supabase SQL Editor에서 (`supabase/01-login.sql` 아래쪽 설명)
+- 권한: `profiles.role` = member(부원) / admin(운영자). 운영자 지정, 부원 코드 바꾸기, 임시 비밀번호는 Supabase SQL Editor에서 (방법: `docs/회원-관리-가이드.md`, `supabase/01-login.sql`)
 - 데이터를 누가 볼 수 있는지는 화면이 아니라 Supabase 규칙(RLS)으로 막음. 새 표를 만들면 반드시 규칙도 같이 만들 것
 - Supabase 주소와 publishable 키는 공개용이라 `src/lib/supabase.ts`에 둠. secret/service_role 키는 코드에 넣지 않고 Supabase 안에만 보관
 - Vercel 설정을 건드리지 않고 ddonggeul794 혼자 진행할 수 있게 만들 것

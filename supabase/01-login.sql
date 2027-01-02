@@ -19,6 +19,7 @@ create table if not exists private.member_code (
   code_hash text not null,
   updated_at timestamptz not null default now()
 );
+alter table private.member_code enable row level security; -- 한 번 더 잠그기
 revoke all on private.member_code from public, anon, authenticated;
 
 -- 회원 목록. role: member = 부원, admin = 운영자
