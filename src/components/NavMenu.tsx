@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { navItems, site, type NavItem } from "@/lib/site";
+import AuthLink from "./AuthLink";
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 
@@ -111,7 +112,7 @@ export function MobileNav() {
             <Link href="/" onClick={closeAll} className={utilStyle}>Home</Link>
             <ThemeToggle className={utilStyle} />
             <LanguageToggle onSelect={closeAll} className={utilStyle} />
-            <Link href="/login" onClick={closeAll} className={utilStyle}>로그인</Link>
+            <AuthLink onSelect={closeAll} className={utilStyle} />
           </div>
           <div className="grid grid-cols-2 text-sm font-medium text-ink/80">
             <a href={site.deptUrl} target="_blank" rel="noreferrer" className="px-6 py-4">원자력공학과 ↗</a>
