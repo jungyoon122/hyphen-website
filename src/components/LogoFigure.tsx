@@ -348,7 +348,7 @@ export default function LogoFigure() {
   const layers = Array.from({ length: LAYERS }, (_, i) => i);
 
   return (
-    <figure ref={rootRef} className="logo-fdm relative w-full max-w-[clamp(150px,calc(100svh-545px),320px)] md:max-w-[min(400px,calc((100svh-12rem)*0.9))]">
+    <figure ref={rootRef} className="logo-fdm relative w-full max-w-[clamp(120px,min(85%,calc((100svh-432px)*0.96)),400px)] md:max-w-[min(400px,calc((100svh-12rem)*0.9))]">
       {/* 자바스크립트가 꺼져 있으면 완성된 로고를 그대로 보여줌 */}
       <noscript dangerouslySetInnerHTML={{ __html: "<style>.logo-fdm-material{visibility:visible!important}</style>" }} />
       <button

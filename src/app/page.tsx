@@ -13,15 +13,16 @@ export default function Home() {
     <>
       {/* 1. 대문: 왼쪽 문구, 오른쪽 로고 도면
           들어오자마자 버튼과 로고가 다 보이도록, 글자·로고 크기를 화면 높이(svh)에 맞춰요.
-          대문이 화면을 꽉 채워서, 아래 숫자 칸은 스크롤해야 나와요 (64px·100px = 상단 바 높이) */}
+          대문이 화면을 꽉 채워서, 아래 숫자 칸은 스크롤해야 나와요 (64px·100px = 상단 바 높이)
+          휴대폰(max-md)에서는 문구 → 큰 로고 → 버튼 순서로 한 줄로 쌓아요 (order 숫자가 순서) */}
       <section className="border-b border-ink bg-brand-dark text-white">
-        <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-7xl grid-rows-[auto_1fr] md:min-h-[calc(100svh-100px)] md:grid-cols-[1.15fr_1fr] md:grid-rows-1">
-          <div className="flex flex-col justify-between px-6 pb-6 pt-6 md:py-10 md:pr-10">
-            <div className="label flex flex-wrap gap-x-6 gap-y-1 text-white/60">
+        <div className="mx-auto min-h-[calc(100svh-64px)] max-w-7xl max-md:flex max-md:flex-col max-md:p-6 md:grid md:min-h-[calc(100svh-100px)] md:grid-cols-[1.15fr_1fr] md:grid-rows-1">
+          <div className="max-md:contents md:flex md:flex-col md:justify-between md:py-10 md:pl-6 md:pr-10">
+            <div className="label flex flex-wrap gap-x-6 gap-y-1 text-white/60 max-md:hidden">
               <span>[ 3D Printing Club ]</span>
               <span>Est. 2026.08.31</span>
             </div>
-            <div className="mt-5 md:my-auto md:pt-6">
+            <div className="max-md:contents md:my-auto md:pt-6">
               <h1 className="text-[38px] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-[clamp(40px,min(8svh,6.5vw),68px)]">
                 {titleLines.map((line, i) =>
                   i === titleLines.length - 1 ? (
@@ -38,7 +39,7 @@ export default function Home() {
               <p className="mt-4 max-w-md text-base md:mt-5 md:text-[17px] leading-relaxed text-white/75">{site.heroSubtitle.split("\n").map((line) => (
                   <span key={line} className="block text-balance">{line}</span>
                 ))}</p>
-              <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
+              <div className="flex gap-3 max-md:order-2 max-md:*:flex-1 max-md:*:justify-center max-md:*:whitespace-nowrap md:mt-7 md:flex-wrap">
                 <ApplyButton inverted toJoinPage className="max-sm:!gap-3 max-sm:!px-4" />
                 <Link href="/about" className="inline-flex items-center gap-6 border border-white/50 px-7 py-4 font-bold hover:bg-white/10 max-sm:!gap-3 max-sm:!px-4">
                   동아리 소개 <span aria-hidden>→</span>
@@ -47,7 +48,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center border-t border-white/15 px-10 pb-5 pt-9 md:border-l md:border-t-0 md:border-white/15 md:px-14 md:pb-6 md:pt-14">
+          <div className="relative flex items-center justify-center max-md:order-1 max-md:flex-1 max-md:pb-5 max-md:pt-12 md:border-l md:border-white/15 md:px-14 md:pb-6 md:pt-14">
             <LogoFigure />
           </div>
         </div>
