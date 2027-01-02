@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
+import LoginDialog from "./LoginDialog";
 
 // 지금 누가 로그인했는지 모든 페이지에 알려 줘요. 쓰는 법: const { status, profile } = useAuth();
 export type Profile = { id: string; name: string; role: "member" | "admin" };
@@ -9,14 +10,16 @@ type Auth = {
   status: "loading" | "out" | "in" | "error"; // 확인 중 | 로그아웃 | 로그인 | 회원 정보를 못 불러옴
   email: string;
   profile: Profile | null;
+  askLogin: (next: string) => void; // 로그인 안내 팝업 띄우기 (next = 로그인한 뒤 갈 주소)
 };
 
-const AuthContext = createContext<Auth>({ status: "loading", email: "", profile: null });
+const AuthContext = createContext<Auth>({ status: "loading", email: "", profile: null, askLogin: () => {} });
 export const useAuth = () => useContext(AuthContext);
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<{ id: string; email: string } | null | undefined>(undefined);
   const [loaded, setLoaded] = useState<{ id: string; profile: Profile | null } | null>(null);
+  const [popup, setPopup] = useState<{ next: string; key: number } | null>(null);
   const userId = user?.id;
 
   // 로그인·로그아웃이 일어날 때마다 알림을 받아요
@@ -48,5 +51,13 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   const status =
     user === undefined ? "loading" : user === null ? "out" : loaded?.id !== user.id ? "loading" : profile ? "in" : "error";
 
-  return <AuthContext value={{ status, email: user?.email ?? "", profile }}>{children}</AuthContext>;
+  // key 를 매번 바꿔서, 메뉴를 누를 때마다 팝업이 새로 떠요
+  const askLogin = (next: string) => setPopup((p) => ({ next, key: (p?.key ?? 0) + 1 }));
+
+  return (
+    <AuthContext value={{ status, email: user?.email ?? "", profile, askLogin }}>
+      {children}
+      {popup && <LoginDialog key={popup.key} next={popup.next} onClose={() => setPopup(null)} />}
+    </AuthContext>
+  );
 }

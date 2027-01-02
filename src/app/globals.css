@@ -21,6 +21,7 @@
   --color-brand-dark: #0a2440;
   --color-brand-light: #f3f5f8;
   --color-accent: #3a7bc8;
+  --color-member: #cfe2f5; /* 부원 전용 탭 */
 
   /* 글꼴은 layout.tsx에서 불러와요 (본고딕 = Noto Sans KR) */
   --font-sans: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
