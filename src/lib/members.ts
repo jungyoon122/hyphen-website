@@ -1,3 +1,5 @@
+import { supplyUrl } from "./supply";
+
 // 부원 전용 탭( /members )의 게시판 목록. 이름과 설명은 여기서 바꿔요.
 // id 는 Supabase에 저장되는 이름이라 바꾸면 안 돼요. (supabase/02-member-posts.sql)
 export const memberBoards = {
@@ -13,7 +15,7 @@ export type BoardId = keyof typeof memberBoards;
 export const memberMenu: { href: string; label: string; description: string; ready?: boolean }[] = [
   { href: "/members/welcome", label: memberBoards.welcome.title, description: memberBoards.welcome.description },
   { href: "/members/study", label: memberBoards.study.title, description: memberBoards.study.description },
-  { href: "/members/supply", label: "물품 신청", description: "프로젝트에 필요한 물품을 신청해요.", ready: false },
+  { href: "/members/supply", label: "물품 신청", description: "프로젝트에 필요한 물품을 신청해요.", ready: supplyUrl !== "" },
   { href: "/members/meeting", label: memberBoards.meeting.title, description: memberBoards.meeting.description },
   { href: "/members/order", label: memberBoards.order.title, description: memberBoards.order.description },
 ];

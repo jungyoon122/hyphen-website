@@ -106,8 +106,11 @@
 
 ### 부원 전용 (`/members`) — 2027-01-02 추가
 - 연한 하늘색 탭 + 자물쇠 표시. 로그인하지 않고 누르면 "로그인이 필요한 기능입니다" 팝업
-- 하위: 신입생 안내 `/members/welcome`, 스터디 자료 `/study`, 물품 신청 `/supply`(준비 중), 정기모임 결과 `/meeting`, 모의주문 주제 `/order`. 목록은 `src/lib/members.ts`
+- 하위: 신입생 안내 `/members/welcome`, 스터디 자료 `/study`, 물품 신청 `/supply`, 정기모임 결과 `/meeting`, 모의주문 주제 `/order`. 목록은 `src/lib/members.ts`
 - 운영자는 사이트에서 글과 파일을 올리고 고치고 지움. 부원은 읽기만. 규칙은 `supabase/02-member-posts.sql`
+- 물품 신청: 사이트 신청서 → Apps Script(`google/supply-sheet.gs`) → ddonggeul794의 구글 시트. 저장 코드가 신청마다 로그인한 부원인지 Supabase에 확인함. 운영진이 시트에서 처리 상태를 바꾸면 신청한 부원이 "내 신청"에서 봄
+  - 웹 앱 주소는 `src/lib/supply.ts`의 `supplyUrl` (공개돼도 되는 값). 시트 주소는 개인정보가 있으니 코드나 문서에 적지 않음
+  - 분류·수령 방법 목록을 바꾸면 `supply.ts`와 시트의 Apps Script를 같이 고치고 Apps Script를 다시 배포해야 함
 - 첫 글이 올라오기 전까지는 "준비 중"으로 보임. 누구나 보는 `/join`(신입생 모집)은 그대로 공개
 
 ### 운영자 로그인 (예전 메모)
