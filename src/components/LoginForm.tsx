@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { afterLogin } from "@/lib/members";
 import { getSupabase } from "@/lib/supabase";
 import { errorText, Field, Message, SubmitButton } from "./AuthForm";
 
@@ -13,7 +14,8 @@ export default function LoginForm() {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    const element = e.currentTarget;
+    const form = new FormData(element);
     setBusy(true);
     setMessage("");
     const { error } = await getSupabase().auth.signInWithPassword({
@@ -22,7 +24,10 @@ export default function LoginForm() {
     });
     setBusy(false);
     if (error) setMessage(errorText(error));
-    else router.push("/account");
+    else {
+      element.reset(); // 적은 비밀번호가 화면에 남지 않게 지워요
+      router.push(afterLogin());
+    }
   }
 
   return (

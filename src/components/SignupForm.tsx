@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { afterLogin } from "@/lib/members";
 import { getSupabase } from "@/lib/supabase";
 import { errorText, Field, Message, SubmitButton } from "./AuthForm";
 
@@ -13,7 +14,8 @@ export default function SignupForm() {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    const element = e.currentTarget;
+    const form = new FormData(element);
     const text = (key: string) => String(form.get(key)).trim();
     const password = String(form.get("password"));
     if (!text("name")) return setMessage("이름을 적어 주세요.");
@@ -30,7 +32,10 @@ export default function SignupForm() {
     setBusy(false);
     if (error) setMessage(errorText(error));
     else if (!data.session) setMessage("가입을 마치지 못했어요. 이메일 확인이 필요한 상태이니 운영진에게 알려 주세요.");
-    else router.push("/account");
+    else {
+      element.reset(); // 적은 비밀번호가 화면에 남지 않게 지워요
+      router.push(afterLogin());
+    }
   }
 
   return (

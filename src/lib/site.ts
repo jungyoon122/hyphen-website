@@ -5,6 +5,7 @@
 // ──────────────────────────────────────────────
 
 import { guides } from "./guides";
+import { memberMenu } from "./members";
 
 export const site = {
   name: "하이픈",
@@ -40,6 +41,7 @@ export const site = {
 
 // 상단 메뉴. 순서를 바꾸거나 이름을 고치려면 여기만 수정하세요.
 // highlight: true 인 메뉴는 색을 달리해서 눈에 띄게 보여 줘요.
+// members: true 인 메뉴는 부원 전용. 로그인하지 않고 누르면 로그인 안내 팝업이 떠요.
 // children = 펼쳐지는 하위 메뉴. 주소 뒤의 #이름 은 그 페이지 안의 위치로 바로 가요.
 // ready: false 인 하위 메뉴는 "준비 중"으로 보이고 눌리지 않아요.
 export type NavItem = {
@@ -47,6 +49,7 @@ export type NavItem = {
   label: string;
   en: string;
   highlight?: boolean;
+  members?: boolean;
   children: { href: string; label: string; ready?: boolean }[];
 };
 
@@ -80,6 +83,13 @@ export const navItems: NavItem[] = [
     label: "게시판",
     en: "Board",
     children: [{ href: "/notice", label: "공지사항" }],
+  },
+  {
+    href: "/members",
+    label: "부원 전용",
+    en: "Members",
+    members: true,
+    children: memberMenu, // 내용은 src/lib/members.ts
   },
   {
     href: "/join",
