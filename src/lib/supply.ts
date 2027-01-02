@@ -3,7 +3,7 @@ import { getSupabase } from "./supabase";
 // 물품 신청서를 저장할 구글 Apps Script 웹 앱 주소 ( https://script.google.com/macros/s/…/exec )
 // 주소를 알아도 로그인한 부원이 아니면 저장하거나 볼 수 없어서 공개돼도 괜찮아요.
 // 비어 있으면 메뉴에 "준비 중"으로 보여요. 저장하는 코드는 google/supply-sheet.gs
-export const supplyUrl: string = "";
+export const supplyUrl: string = "https://script.google.com/macros/s/AKfycbyqIYBW48SGtc6W3ImRez55amfXVLn6FT2Owqq9_0v-9aPo7GwNIEpnjL8nx7ET39sK/exec";
 
 // 아래 세 목록은 google/supply-sheet.gs 와 똑같아야 해요
 export const categories = ["필라멘트", "레진", "프린터 부품·소모품", "전자부품", "하드웨어(볼트·베어링 등)", "공구", "소프트웨어·라이선스", "기타"];
